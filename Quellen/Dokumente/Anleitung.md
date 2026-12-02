@@ -138,8 +138,8 @@ Das Studio ist bewusst **ruhig und neutral** gehalten. Farbig sind nur die Inhal
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ◧  S SCORM AutorenStudio  v3.61.1 │ ERSTE HILFE                                                              │
-│ 📂 Öffnen  ✚ Neues Lernpaket  🧠 Neue Übung  ↶ ↷  💾 Speichern  📦 Lernpaket erstellen  📁 Speichern unter …  ? Hilfe │
+│ ◧  S SCORM AutorenStudio  v3.61.2 │ ERSTE HILFE                                                              │
+│ 📂 Öffnen  ✚ Neues Lernpaket  🧠 Neue Übung  ↶ ↷  💾 Speichern  📁 Speichern unter …  📦 Lernpaket erstellen  ? Hilfe │
 ├────────────────────────┬─────────────────────────────────────────────────────────────────────────────────┤
 │ ⚙ Lernpaket: Erste H.  │                                                                                 │
 │ 🎨 Layout: …           │   Rechts wird bearbeitet, was links gewählt ist                                │
@@ -165,7 +165,7 @@ Das Studio ist bewusst **ruhig und neutral** gehalten. Farbig sind nur die Inhal
 - Das Zeichen **S** mit dem Namen führt zum Hauptmenü.
 - Die **Versionsnummer** öffnet beim Anklicken die Versionsgeschichte (Kapitel 21).
 - Daneben steht der Name des geöffneten Lernpakets.
-- Darunter die **Menüzeile**: 📂 Öffnen, ✚ Neues Lernpaket, 🧠 Neue Übung, **↶ ↷** (Schritt zurück und vorwärts, Kapitel 12), **💾 Speichern**, **📦 Lernpaket erstellen** (Kapitel 15), **📁 Speichern unter …** und **? Hilfe**. Die Knöpfe ↶ ↷, Lernpaket erstellen und Speichern unter erscheinen, sobald ein Kurs, ein Test oder eine Übung offen ist.
+- Darunter die **Menüzeile**: 📂 Öffnen, ✚ Neues Lernpaket, 🧠 Neue Übung, **↶ ↷** (Schritt zurück und vorwärts, Kapitel 12), **💾 Speichern**, **📁 Speichern unter …**, **📦 Lernpaket erstellen** (Kapitel 15) und **? Hilfe**. Die Knöpfe ↶ ↷, Lernpaket erstellen und Speichern unter erscheinen, sobald ein Kurs, ein Test oder eine Übung offen ist.
 - **💾 Speichern** ist grau, solange es nichts zu speichern gibt. Sobald du etwas geändert hast, wird der Knopf farbig.
 - **☀ / ☾** (oben rechts) wechselt zwischen hellem und dunklem Erscheinungsbild.
 
