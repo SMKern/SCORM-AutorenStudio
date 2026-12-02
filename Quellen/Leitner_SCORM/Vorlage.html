@@ -2330,7 +2330,8 @@ var WIEDERHOLUNG_TAGE_NACH_RICHTIG = [1, 2, 4, 7, 14, 30, 60, 90, 180, 365];
   //   2. sonst eine zufällige neue Frage
   //   3. sonst, im Lernmodus „Sofort weiter“: die Frage, die als Nächstes fällig wird
   //      (im Lernmodus „Mit Tagesabständen“ stattdessen: nichts – null, siehe uebersicht()).
-  //   Die gerade gestellte Frage kommt nur, wenn es keine andere mehr gibt (und nie im Tage-Modus).
+  //   Die gerade gestellte Frage kommt nur, wenn es keine andere mehr gibt – im Tage-Modus nur, wenn sie heute fällig ist
+  //   (z. B. gerade falsch beantwortet). Sonst hinge die Übung, sobald nur noch diese eine Frage offen ist.
   function naechsteFrage() {
     var liste = teilnehmerFragen();
     var jetzt = TAGE_MODUS ? heuteTag() : S.s;
@@ -2345,7 +2346,8 @@ var WIEDERHOLUNG_TAGE_NACH_RICHTIG = [1, 2, 4, 7, 14, 30, 60, 90, 180, 365];
     });
     if (beste && S.q[beste.id][1] <= jetzt) return beste;
     if (neue.length) return neue[Math.floor(Math.random() * neue.length)];
-    return TAGE_MODUS ? null : (beste || letzte);
+    if (TAGE_MODUS) return letzte && S.q[letzte.id][1] <= jetzt ? letzte : null;
+    return beste || letzte;
   }
   // Nur im Tage-Modus: der früheste Tag, an dem wieder eine (nicht gemeisterte) Frage fällig wird.
   // null, wenn es keine solche Frage gibt (z. B. alles gemeistert).

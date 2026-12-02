@@ -8,9 +8,10 @@ Das SCORM-AutorenStudio ist **ein Programm für alles**:
 2. **Fragen in Kursseiten:** Single-Choice, Multiple-Choice, Wahr/Falsch, Drag & Drop (auch auf einem Bild), Reihenfolge, Lückentext, Zahl, Klick ins Bild, Umfrage, Antwort-Pool, Freitext, Lückentext mit Auswahl, Richtige herausziehen, Wort aus Buchstaben, Objekt ins Bild ziehen, Bereiche im Bild wählen und Bereiche der Reihe nach. Auf Wunsch als **Pflichtfrage**: Dann geht es erst weiter, wenn die Antwort richtig ist.
 3. **Übungen nach dem Leitner-Prinzip:** Fragenpools mit denselben Fragearten (ohne Umfrage).
 4. **Layout wählen und wechseln:** Wie die Seiten aussehen, steht in einer **Layout-Datei**. Neue Layouts lädst du einfach hinein.
-5. **Kurs steuern:** Kursbild, Module der Reihe nach freischalten, Bestehen über Fragen, **🏁 Abschlusstest** mit Fragenpool, Bestehensgrenze und Versuchen, Teilnahmebestätigung zum Drucken.
-6. **Werkzeuge:** Prüfung & Statistik, Medienverwaltung, Suchen & Ersetzen, Druckansicht/PDF, Sicherungen.
-7. **Lernpaket erzeugen:** Ein Klick erzeugt das SCORM-Paket (.zip) für Moodle. Darin sind alle Bilder, Videos und Fragen, und es funktioniert auch offline.
+5. **Kurs steuern:** Kursbild, Module der Reihe nach freischalten, Bestehen über Fragen, **🏁 Abschlusstest** mit Fragenpool, Bestehensgrenze, Versuchen und Zeitlimit (auch als eigenständiger Test), Teilnahmebestätigung zum Drucken, Punkte und Abzeichen.
+6. **Vorhandenes übernehmen:** PowerPoint, PDF und Inhalte alter SCORM-Pakete; Fragen aus Moodle-XML, GIFT, Excel und PDF-Fragenkatalogen.
+7. **Werkzeuge:** Prüfung & Statistik (mit geschätzter Dauer), Medienverwaltung, Suchen & Ersetzen, Kommentare, Druckansicht/PDF, Sicherungen.
+8. **Lernpaket erzeugen:** Ein Klick erzeugt das SCORM-Paket (.zip) für Moodle. Darin sind alle Bilder, Videos und Fragen, und es funktioniert auch offline.
 
 ```
                  ┌──────────────── SCORM-AutorenStudio ────────────────┐
@@ -85,9 +86,18 @@ Deine Kurse und Lernpakete legst du ab, wo du möchtest. Bewährt haben sich zwe
 2. Am besten in **Google Chrome** oder **Microsoft Edge** öffnen. Nur diese beiden Browser können direkt in deinen Ordner speichern.
    Falls ein anderer Browser aufgeht: Rechtsklick auf die Datei → **Öffnen mit** → Chrome oder Edge.
 
-**Zurück zum Hauptmenü** kommst du jederzeit oben links: über das **Haus ⌂** oder über das Zeichen **S** mit dem Namen des Studios. Ein geöffneter Kurs bleibt dabei offen, und ungespeicherte Änderungen gehen nicht verloren.
+**Die Startseite** ist in vier Gruppen geteilt:
 
-**Hilfe:** oben rechts **? Hilfe** oder Taste **F1**. Dort stehen diese Anleitung (mit Inhaltsverzeichnis und Suche), die Anleitung für VS Code, die Hinweise zur Sicherheit und die Lizenz.
+| Gruppe | Kacheln |
+|---|---|
+| ① Weiter öffnen | **📂 Ordner öffnen**, **📦 Aus Datei laden** (Kapitel 3) |
+| ② Etwas Neues erstellen | **📘 Neues Lernpaket** (Kapitel 4), **🧠 Neue Übung (Leitner)** (Kapitel 13), **🏁 Test erstellen**: ein Lernpaket nur mit Abschlusstest, ohne Kursseiten (Kapitel 16) |
+| ③ Vorhandenes Material übernehmen | **📊 Aus PowerPoint**, **📄 Aus PDF**, **📦 Aus altem SCORM-Paket** (Kapitel 6) |
+| ④ Werkzeuge | **🎨 Layouts** (Kapitel 14), **📖 Hilfe** |
+
+**Zurück zum Hauptmenü** kommst du jederzeit oben links über das Zeichen **S** mit dem Namen des Studios. Ein geöffneter Kurs bleibt dabei offen, und ungespeicherte Änderungen gehen nicht verloren.
+
+**Hilfe:** oben **? Hilfe** oder Taste **F1**. Dort stehen diese Anleitung (mit Inhaltsverzeichnis und Suche), die Anleitung für VS Code, die Hinweise zur Sicherheit und die Lizenz.
 
 ---
 
@@ -104,7 +114,7 @@ Deine Kurse und Lernpakete legst du ab, wo du möchtest. Bewährt haben sich zwe
 ## 4. Einen neuen Kurs anlegen
 
 1. Im Windows-Explorer einen **leeren Ordner** anlegen, z. B. `Kurse\Brandschutz`.
-2. Im Studio auf **✚ Neuer Kurs** klicken und den Kursnamen eingeben.
+2. Im Studio auf **✚ Neues Lernpaket** klicken (oben oder als Kachel auf der Startseite) und den Namen eingeben.
 3. **Layout wählen** (👁 zeigt eine Beispielseite) → **Dieses Layout wählen**.
 4. Den leeren Ordner auswählen und das Bearbeiten erlauben.
 
@@ -128,7 +138,8 @@ Das Studio ist bewusst **ruhig und neutral** gehalten. Farbig sind nur die Inhal
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ ◧ ⌂ S SCORM AutorenStudio  v3.47.0 │ Erste Hilfe  📂 Öffnen  ✚ Neues Lernpaket  💾 Speichern  ? Hilfe  ☀ │
+│ ◧  S SCORM AutorenStudio  v3.61.1 │ ERSTE HILFE                                                              │
+│ 📂 Öffnen  ✚ Neues Lernpaket  🧠 Neue Übung  ↶ ↷  💾 Speichern  📦 Lernpaket erstellen  📁 Speichern unter …  ? Hilfe │
 ├────────────────────────┬─────────────────────────────────────────────────────────────────────────────────┤
 │ ⚙ Lernpaket: Erste H.  │                                                                                 │
 │ 🎨 Layout: …           │   Rechts wird bearbeitet, was links gewählt ist                                │
@@ -151,24 +162,26 @@ Das Studio ist bewusst **ruhig und neutral** gehalten. Farbig sind nur die Inhal
 **Die Kopfleiste oben, von links nach rechts:**
 
 - **◧** blendet das Seitenmenü aus und wieder ein. Das schafft Platz auf kleinen Bildschirmen.
-- **⌂** (das Haus) und das Zeichen **S** mit dem Namen führen zum Hauptmenü.
+- Das Zeichen **S** mit dem Namen führt zum Hauptmenü.
 - Die **Versionsnummer** öffnet beim Anklicken die Versionsgeschichte (Kapitel 21).
 - Daneben steht der Name des geöffneten Lernpakets.
+- Darunter die **Menüzeile**: 📂 Öffnen, ✚ Neues Lernpaket, 🧠 Neue Übung, **↶ ↷** (Schritt zurück und vorwärts, Kapitel 12), **💾 Speichern**, **📦 Lernpaket erstellen** (Kapitel 15), **📁 Speichern unter …** und **? Hilfe**. Die Knöpfe ↶ ↷, Lernpaket erstellen und Speichern unter erscheinen, sobald ein Kurs, ein Test oder eine Übung offen ist.
 - **💾 Speichern** ist grau, solange es nichts zu speichern gibt. Sobald du etwas geändert hast, wird der Knopf farbig.
-- **☀ / ☾** wechselt zwischen dunklem und hellem Erscheinungsbild.
+- **☀ / ☾** (oben rechts) wechselt zwischen hellem und dunklem Erscheinungsbild.
 
 **Das Seitenmenü links:**
 
 - Der gewählte Eintrag ist farbig hinterlegt.
 - Unter jedem Modul stehen eingerückt seine Seiten.
 - Die kleinen Pfeile **▲ ▼** rechts verschieben ein Modul oder eine Seite. Sie sind blass, bis die Maus auf der Zeile steht.
-- **Ziehen geht auch:** Seite oder Modul mit gedrückter Maustaste an die neue Stelle ziehen – eine farbige Linie zeigt, wo sie landet. Seiten lassen sich so auch in ein anderes Modul ziehen. In einer Übung genauso mit den Fragen.
+- **Ziehen geht auch:** Seite oder Modul mit gedrückter Maustaste an die neue Stelle ziehen – eine farbige Linie zeigt, wo sie landet. Seiten lassen sich so auch in ein anderes Modul ziehen. In einer Übung und beim Abschlusstest genauso mit den Fragen.
+- **Breite:** Am rechten Rand des Seitenmenüs ziehen macht es breiter oder schmaler. Doppelklick dort = Standardbreite.
 - **●** hinter einem Namen bedeutet: geändert, aber noch nicht gespeichert.
 - **🔒** vor einer Seite bedeutet: Diese Seite hat keinen Layout-Aufbau und lässt sich nur in VS Code bearbeiten.
 
 **Meldungen** stehen unten links in der Statusleiste (z. B. „Gespeichert“). Wichtige Meldungen erscheinen zusätzlich für ein paar Sekunden als Kärtchen unten in der Mitte. Fehler sind rot markiert und bleiben länger stehen. Mit **✕** schließt du ein Kärtchen sofort.
 
-**Eigene Akzentfarbe:** Die Farbe der Hauptknöpfe und der Auswahl (im Lieferzustand Blau) lässt sich ändern: links **⚙ Lernpaket** wählen, ganz unten bei **Studio-Einstellungen**. Das betrifft nur das Studio selbst, nicht die Lernpakete.
+**Eigene Akzentfarbe:** Die Farbe der Hauptknöpfe und der Auswahl lässt sich ändern: links **⚙ Lernpaket** wählen, ganz unten bei **Studio-Einstellungen**. Das betrifft nur das Studio selbst, nicht die Lernpakete.
 
 | Begriff | Was ist das? | Im Kurs zu sehen als … |
 |---|---|---|
@@ -240,6 +253,26 @@ Die Tabelle gilt für **„Nur den Inhalt“**. Bei der Original-Anordnung bleib
 
 Alte `.ppt`-Dateien bitte in PowerPoint als `.pptx` speichern. Präsentationen mit Makros (`.pptm`) werden aus Sicherheitsgründen nicht gelesen.
 
+### PDF übernehmen
+
+Liegt ein Vortrag oder Skript als PDF vor, übernimmt das Studio den **Text**:
+
+1. Startseite → **📄 Aus PDF** → Datei wählen.
+2. Das Studio teilt den Text in Module und Seiten auf: zuerst nach den **Lesezeichen** der PDF, sonst nach der **Schriftgröße** der Überschriften.
+3. Titel eingeben, Layout und einen leeren Ordner wählen.
+
+Übernommen werden nur Text und Absätze, keine Bilder und keine Formatierung. Gescannte PDFs ohne Textebene gehen nicht.
+
+> **Fragen** aus einem PDF-Fragenkatalog gehören nicht hierher, sondern in eine Übung oder einen Abschlusstest (Kapitel 13 und 16).
+
+### Aus altem SCORM-Paket übernehmen
+
+Für Inhalte aus einem SCORM-Paket, das mit einem **anderen Programm** erstellt wurde (z. B. aus Moodle oder ILIAS): Startseite → **📦 Aus altem SCORM-Paket**, oder im geöffneten Kurs links **📦 SCORM-Paket übernehmen**.
+
+- Übernommen werden Texte, Bilder, Ton und Videos. Das Aussehen kommt neu aus dem Layout.
+- Nicht übernommen werden Aussehen, Navigation und eingebaute Interaktionen oder Spiele. Bei stark interaktiven Paketen (z. B. Articulate, Captivate) bleibt oft wenig übrig. Dann besser von Hand neu aufbauen.
+- Lernpakete aus diesem Studio öffnest du nicht so, sondern über ihren Ordner oder die `.kurs.zip` (Kapitel 3).
+
 ---
 
 ## 7. Eine Seite bearbeiten
@@ -254,12 +287,15 @@ Alte `.ppt`-Dateien bitte in PowerPoint als `.pptx` speichern. Präsentationen m
 **Darunter stehen die Schritte.** Jeder Schritt hat:
 - eine **Überschrift**
 - **▲ ▼** zum Verschieben, **⧉** zum Duplizieren und **Löschen**
-- optional **ein Bild oder Video** zum Schritt. Bei einem Bild gibt es darunter das Feld **Bildbeschreibung**.
+- optional **ein Bild oder Video** zum Schritt. Bei einem Bild gibt es darunter das Feld **Bildbeschreibung**, bei einem eigenen Video die Knöpfe **💬 Untertitel** (Kapitel 11) und **🔒 Pflicht** (Pflichtvideo, Kapitel 9).
+- **👁** zeigt die Seite bei diesem Schritt, **📋** kopiert den Schritt: Auf einer anderen Seite fügst du ihn unten mit **📋 Kopierten Schritt einfügen** ein (Fragen werden dabei unabhängig kopiert).
 - den **Text** mit Werkzeugleiste
 
 **Bildbeschreibung (Alternativtext):** Hier steht in einem Satz, was auf dem Bild zu sehen ist. Menschen mit Sehbehinderung lassen sich diesen Text vorlesen. Bei Bildern **im Text** genügt ein **Doppelklick auf das Bild**. Reine Schmuckbilder bleiben leer.
 
 Knöpfe, Zähler und *Weiter/Zurück* passt das Studio automatisch an.
+
+**Vorschau beim Schreiben:** Oben auf der Seite öffnet **🪟 Live-Vorschau** rechts neben dem Editor die Seite so, wie sie im Lernpaket aussieht. Sie läuft beim Schreiben mit und zeigt den Schritt, an dem du gerade arbeitest. Fragen und Bausteine lassen sich darin ausprobieren. **🖥 / 📱** wechselt zwischen Computer- und Handybreite. Am linken Rand der Vorschau lässt sie sich breiter oder schmaler ziehen.
 
 ---
 
@@ -269,6 +305,7 @@ Knöpfe, Zähler und *Weiter/Zurück* passt das Studio automatisch an.
 |---|---|
 | **F / K / U** | fett / kursiv / unterstrichen (`Strg + B / I / U`) |
 | **Überschrift** / **Absatz** | Zwischenüberschrift bzw. wieder normaler Text |
+| **⇤ ↔ ⇥ ☰** | Absatz oder Überschrift links, mittig, rechts oder im Blocksatz ausrichten, auch mehrere auf einmal. Bilder, Videos, Kästen und Tabellen richtest du als Ganzes über ihren Griff aus (siehe [Elemente anordnen](#elemente-anordnen)). |
 | **✓ Liste** / **1. Liste** | Aufzählung / nummerierte Liste |
 | **▭ Infokasten** / **❗ Merke** | Kasten mit Rahmen / hervorgehobener Hinweis |
 | **⚠ Warnung** | roter Warnhinweis, z. B. für Gefahren |
@@ -279,6 +316,8 @@ Knöpfe, Zähler und *Weiter/Zurück* passt das Studio automatisch an.
 | **🖼 Bild** / **🎬 Video** | Bild bzw. Video mitten in den Text |
 | **▶ YouTube** | YouTube-Video einbetten: Adresse aus dem Browser einfügen (`youtube.com/watch?v=…` oder `youtu.be/…`). Das ist die einzige erlaubte Internet-Quelle (siehe Kapitel 19). Im Studio zeigt YouTube das Video eventuell nicht an, im Lernpaket in Moodle schon. |
 | **🔊 Audio** | Tonaufnahme (z. B. MP3) mit Abspiel-Leiste |
+| **🎙 Aufnehmen** | selbst aufnehmen, ohne weiteres Programm: **Ton** (Mikrofon), **Bildschirm** oder **📷 Webcam**. Die Aufnahme bleibt auf dem Computer und landet als Datei in `medien/audio` bzw. `medien/videos`. |
+| **💬 Untertitel** | Untertitel für ein Video im Text (Kapitel 11) |
 | **📎 Datei** | Datei zum Herunterladen, z. B. ein PDF-Merkblatt |
 | **🔗 Link** | Text markieren → Knopf → Adresse |
 | **❓ Frage** | Frage einfügen (Kapitel 9) |
@@ -299,6 +338,7 @@ Zeigt die Maus auf ein Element im Text – Absatz, Tabelle, Kasten, Bild, Frage,
 |---|---|
 | **⠿** | mit gedrückter Maustaste **ziehen**: Ein blauer Strich zeigt, wo das Element landet – auch in einer Spalte. **Esc** bricht ab. |
 | **↑ ↓** | eine Stelle nach oben bzw. unten |
+| **⇤ ↔ ⇥** | Bild, Video, Kasten, Aufklappbereich oder Tabelle als Ganzes links, mittig oder rechts stellen |
 | **⫼ Nebeneinander** | stellt das Element und das nächste **nebeneinander in Spalten**. Steht es schon in Spalten, kommt eine Spalte dazu (höchstens vier). |
 | **⊟** | Spalten auflösen: alles steht wieder untereinander |
 | **🗑** | Element löschen |
@@ -338,6 +378,7 @@ Mit **🧩 Baustein** kommt Bewegung in die Seite. Eine Auswahl zeigt alle Arten
 | ↔️ **Vorher / Nachher** | Schieberegler ziehen | richtig/falsch, vorher/nachher (z. B. Verband) |
 | 📖 **Glossar** | Begriffe suchen | Fachbegriffe eines Moduls |
 | 🔀 **Fallszenario** | in einer Geschichte entscheiden, die Folgen erleben | Notfälle, Gespräche, Entscheidungen unter Druck |
+| 🖱 **Software-Simulation** | Schritt für Schritt auf Bildschirmfotos klicken | die Bedienung eines Programms zeigen, üben und prüfen |
 
 **So geht's:**
 1. Im Text an die gewünschte Stelle klicken, dann **🧩 Baustein** wählen.
@@ -347,6 +388,11 @@ Mit **🧩 Baustein** kommt Bewegung in die Seite. Eine Auswahl zeigt alle Arten
 5. **Übernehmen.** Im Text steht danach ein Kasten mit **✎ Bearbeiten** und **🗑**.
 
 Ohne Technik, z. B. in der Druckansicht, steht der Inhalt eines Bausteins einfach untereinander. So geht nichts verloren.
+
+**Software-Simulation:** Für jeden Schritt ein Bildschirmfoto wählen und darauf das Klickziel setzen (ins Bild klicken, ziehen verschiebt es). Drei Arten:
+- **Zeigen:** Das Ziel ist markiert, die Lernenden sehen nur zu.
+- **Üben:** Die Lernenden klicken selbst und bekommen Hilfe, wenn sie danebenliegen.
+- **Testen:** Die Lernenden klicken selbst, ohne Hilfe. Es zählt nur der erste Klick je Schritt, am Ende steht bestanden oder nicht bestanden.
 
 **Fallszenario: eine Geschichte mit Entscheidungen**
 
@@ -405,10 +451,10 @@ Mit der **🎨 Freien Folie** gestaltest du eine Seite **wie in PowerPoint**: Te
 3. Oben die **Frageart** wählen (Kapitel 10), dann Frage und Antworten eintragen.
 4. Rechts in der **Vorschau** kannst du die Frage sofort selbst ausprobieren.
 5. Bei Bedarf **Pflichtfrage** anhaken. Dann können die Lernenden erst weiterblättern, wenn die Frage richtig beantwortet ist.
-
-**Pflichtvideo:** Ein Video zum Schritt (Feld links neben dem Text, Knopf **Video**) lässt sich mit **🔒 Pflicht** markieren. Dann geht es erst weiter, wenn das Video bis zum Ende angesehen ist. Vorspulen über das schon Gesehene hinaus ist gesperrt. Unter dem Video steht ein Hinweis, nach dem Ansehen „✓ Video angesehen“. Moodle merkt sich das, beim nächsten Besuch ist die Seite frei. Das geht nur mit Videos aus dem eigenen Ordner, nicht mit YouTube.
 6. **Übernehmen.** Im Text erscheint ein Platzhalter-Kasten mit **✎ Bearbeiten** und **🗑**.
 7. **💾 Speichern.**
+
+**Pflichtvideo:** Ein Video zum Schritt (Feld links neben dem Text, Knopf **Video**) lässt sich mit **🔒 Pflicht** markieren. Dann geht es erst weiter, wenn das Video bis zum Ende angesehen ist. Vorspulen über das schon Gesehene hinaus ist gesperrt. Unter dem Video steht ein Hinweis, nach dem Ansehen „✓ Video angesehen“. Moodle merkt sich das, beim nächsten Besuch ist die Seite frei. Das geht nur mit Videos aus dem eigenen Ordner, nicht mit Videos im Text und nicht mit YouTube.
 
 **So erleben es die Lernenden:**
 - Sie beantworten die Frage und klicken auf **Antwort prüfen**. Bei einer falschen Antwort dürfen sie es noch einmal versuchen.
@@ -520,6 +566,16 @@ HTML-, SVG-, Skript- und Programmdateien sowie ZIP-Archive nimmt das Studio nich
 
 Bilder bitte immer über die Knöpfe einfügen, nicht per `Strg + V`. Nur dann landen sie im Ordner.
 
+**Untertitel für Videos:** Beim Video zum Schritt der Knopf **💬 Untertitel**, bei einem Video im Text der Knopf **💬 Untertitel** in der Werkzeugleiste (oder Doppelklick auf das Video).
+1. Video abspielen, an der passenden Stelle anhalten und **⏱ Zeit einfügen** drücken.
+2. Den Text dahinter schreiben, z. B. `0:04 Zuerst sichern wir die Unfallstelle.` Jede Zeile gilt bis zur nächsten.
+3. Vorhandene Untertitel lassen sich als `.vtt` oder `.srt` laden. Rechts siehst du sie sofort im Video.
+4. **Übernehmen.** Die Untertitel liegen als `.vtt`-Datei neben dem Video. Das geht nur mit Videos aus `medien/videos`.
+
+**Bilder vergrößern (Lupe):** Im Lernpaket öffnet ein Klick auf ein Bild im Text oder ein Schritt-Bild eine große Ansicht. Klick daneben oder **Esc** schließt sie. Das lässt sich in den Lernpaket-Einstellungen abschalten (Kapitel 16). Für Bilder in Fragen gilt es nicht, damit diese bedienbar bleiben.
+
+**Videos halten an**, sobald die Lernenden zu einem anderen Schritt, einer anderen Seite, zur Übersicht oder zum Test wechseln.
+
 **Empfehlungen:**
 - Bilder etwa 840 × 630 Pixel, Kopfbilder etwa 1600 × 600.
 - Videos als MP4 in 720p, Ton als MP3.
@@ -555,10 +611,20 @@ Eine **Übung** ist ein Fragenpool. Jede Frage muss mehrmals **hintereinander** 
 ### Links in der Übung
 | Eintrag | Inhalt |
 |---|---|
-| **⚙ Übung** | Titel, Einleitung, *so oft richtig* (z. B. 3×), *bestanden ab* (z. B. 80 %), *Fragen pro Person* (z. B. 50 aus 400), Mischen, Lösung zeigen, Zurücksetzen erlauben, **Test-ID und Schlüssel** |
+| **⚙ Übung** | Titel, Einleitung, *so oft richtig* (z. B. 3×), *bestanden ab* (z. B. 80 %), *Fragen pro Person* (z. B. 50 aus 400), Mischen, Lösung zeigen, Zurücksetzen erlauben, **Lernmodus**, **Themenfelder**, **Test-ID und Schlüssel**, geschätzte Dauer |
 | **📥 Fragen importieren / sichern** | Fragen aus **Moodle-XML**, **GIFT**, einer **Excel-Tabelle**, einem **Fragenkatalog als PDF** oder einem **bisherigen Leitner-Lernpaket** übernehmen; den Fragenpool als Moodle-XML sichern |
 | **Werkzeuge** | wie beim Kurs (Kapitel 17) |
 | **Fragenliste** | mit Suchfeld; ⚠ = Frage unvollständig (kommt nicht ins Lernpaket) |
+
+**Fragen bearbeiten:** Links eine Frage anklicken. Mit **◀ Vorherige / Nächste ▶** (oder Alt + ← / →) blätterst du durch die Fragen. Dazu gibt es **＋ Neue Frage**, **⧉ Duplizieren** und **Löschen**. Sortieren geht per Ziehen oder mit ▲ ▼.
+
+**Lernmodus:**
+- **Sofort weiter** (Standard): Eine Frage kommt noch in derselben Sitzung wieder, bis sie oft genug in Folge richtig beantwortet ist.
+- **Mit Tagesabständen** (klassisches Leitner-Prinzip): Eine richtig beantwortete Frage kommt erst nach einigen Tagen wieder, z. B. nach 2 Tagen, dann nach 4 Tagen, dann nach einer Woche. Falsch beantwortete Fragen kommen am selben Tag wieder. Ist für heute nichts mehr fällig, zeigt die Übung, ab welchem Tag es weitergeht.
+
+**Themenfelder:** Unter ⚙ Übung lassen sich Themenfelder anlegen, z. B. „Modul 1“ und „Modul 2“. Dann bekommt jede Frage im Editor ein Themenfeld, und die Lernenden wählen beim Start „Alle Themen“ oder ein einzelnes Thema. Der Fortschritt zählt immer auch insgesamt. Heißen die Themenfelder „Hauptthema / Unterthema“, erscheinen zuerst nur die Hauptthemen.
+
+**Wie lange dauert die Übung?** Das steht direkt in den Einstellungen unter ⚙ Übung und ausführlich unter 🩺 Prüfung & Statistik (Kapitel 17).
 
 ### Bestehenden Leitner-Test übernehmen
 1. Eine neue Übung anlegen.
@@ -681,8 +747,12 @@ Links auf **⚙ Kurs** klicken.
 | | *Abgeschlossen ab … %* | Anteil der Seiten, die angesehen sein müssen |
 | | **Kursbild** | großes Bild im Kopf der Kursübersicht |
 | | **Kurs-ID** | siehe unten |
+| | **Art der Kursübersicht** | **Kacheln** (Module als Kacheln) oder **Seitenleiste** (feste Liste der Module links, nach *Gruppe* geordnet, dazu Kennzahlen und Lernstand). Die Gruppe stellst du beim Modul ein. |
 | Ablauf und Abschluss | **Module der Reihe nach freischalten** | Ein Modul öffnet sich erst, wenn das vorherige ganz angesehen ist. Gesperrte Module zeigen 🔒. |
 | | **Bestanden erst ab … % richtiger Fragen** | Zusätzlich zu den Seiten muss dieser Anteil aller Fragen richtig beantwortet sein. 0 = Fragen zählen nicht. Moodle bekommt dann den Fragen-Anteil als Bewertung. |
+| | **🔊 Vorlesen anbieten** | Knopf in der Leiste, der den sichtbaren Schritt vorliest (Sprachausgabe des Computers, ohne Internet) |
+| | **Punkte, Abzeichen und Handlungssicherheit anzeigen** | siehe [Punkte und Abzeichen](#punkte-und-abzeichen) |
+| | **Bilder vergrößerbar machen (Lupe)** | Klick auf ein Bild öffnet es groß (Kapitel 11) |
 | | **Teilnahmebestätigung zum Drucken** | Nach dem Abschluss erscheint der Knopf **🎓 Teilnahmebestätigung** mit Name (aus Moodle), Kurstitel und Datum. Optional mit Zusatztext und Aussteller. Ausdrucken oder als PDF speichern. |
 | Studio-Einstellungen | Automatisch speichern, Bilder verkleinern | gelten nur auf diesem Computer |
 
@@ -695,11 +765,22 @@ Bei jedem **Modul** gibt es zusätzlich **Kurzbeschreibung** und **Lerndauer**. 
 
 > **Achtung bei laufenden Kursen:** Wer *Module der Reihe nach* oder *Bestehen über Fragen* nachträglich einschaltet, verändert die Regeln für alle, die schon angefangen haben. Bereits Gesehenes bleibt aber erhalten.
 
+### Punkte und Abzeichen
+
+Eingeschaltet wird das in den Lernpaket-Einstellungen. Die Abzeichen stellst du links unter **Gamification → 🏅 Abzeichen** ein.
+
+- **Punkte:** +10 für jede richtig beantwortete Frage auf einer Kursseite (einmal je Frage), +50 für den bestandenen Abschlusstest, +15 / +5 / 0 je nach Ausgang eines Fallszenarios.
+- **Abzeichen** schalten sich von selbst frei, sobald ihre Bedingung erfüllt ist. Ohne eigene Auswahl gelten fünf Standard-Abzeichen.
+- Unter **🏅 Abzeichen** gibt es über 100 fertige Vorschläge zum Übernehmen und **＋ Eigenes Abzeichen**: mit eigener Bedingung (Kurs, Test oder Modul abgeschlossen, Punkte- oder Fragen-Schwelle, Lernzeitpunkt) und eigenem Bild oder Symbol.
+- In der Kursübersicht sehen die Lernenden ihre Punkte, ihre Abzeichen und die **Handlungssicherheit**: eine Anzeige, wie weit sie insgesamt sind (aus Seiten, Fragen, Test und Fallszenarien).
+
 **Kurs weitergeben oder archivieren:** Unter ⚙ Kurs (bzw. ⚙ Übung) gibt es **⬇ Kurs als eine Datei sichern**. Das packt den ganzen Ordner (Seiten, Fragen, Medien, Layout) in eine Datei `….kurs.zip`. Laden geht über die Startseite → **📦 Aus Datei laden**. Das ist **nicht** das Lernpaket für Moodle.
 
 ### Abschlusstest
 
 Ein Test am Ende des Kurses, wie in Moodle-Tests oder iSpring: Fragen aus einem **Fragenpool**, zufällig gezogen, mit **Bestehensgrenze** und **Versuchen**. Links unter den Modulen auf **🏁 Abschlusstest** klicken.
+
+Einen **reinen Test** ohne Kursseiten legst du auf der Startseite mit **🏁 Test erstellen** an. Dann steht der Abschlusstest links ganz oben, und das Studio öffnet ihn gleich.
 
 1. **Abschlusstest im Lernpaket verwenden** anhaken.
 2. Einstellungen wählen (siehe Tabelle). Darunter steht in einem grünen Kasten in einem Satz, **wie es die Lernenden erleben**.
@@ -716,14 +797,16 @@ Ein Test am Ende des Kurses, wie in Moodle-Tests oder iSpring: Fragen aus einem 
 | **Fragen pro Versuch** | so viele Fragen werden zufällig aus dem Pool gezogen. 0 = alle. Tipp: mehr Fragen im Pool als pro Versuch, dann sieht jeder Versuch anders aus. |
 | **Bestanden ab … % richtig** | z. B. 80 % bei 10 Fragen = mindestens 8 richtig |
 | **Anzahl Versuche** | 0 = unbegrenzt. Ein Versuch zählt, sobald er gestartet ist. |
+| **Zeitlimit in Minuten** | 0 = keins. Läuft die Zeit ab, wird der Versuch automatisch abgegeben, offene Fragen zählen als falsch. Die Lernenden sehen die Restzeit, in der letzten Minute rot. Ein passendes Zeitlimit schlägt 🩺 Prüfung & Statistik vor. |
 | **Rückmeldung** | **Erst am Ende** (wie eine Prüfung: danach eine Liste mit ✓/✗ je Frage), **nach jeder Frage** (mit Lösung, eher zum Üben) oder **am Ende gesammelt abgeben** (wie eine Klausur: frei zwischen den Fragen blättern – mit ‹ Vorherige / Nächste › und den Fragenummern unten –, Antworten bis zur Abgabe ändern, dann **✔ Test abgeben**; unbeantwortete Fragen zählen als falsch) |
 | **Erst freischalten, wenn alle Module abgeschlossen sind** | Vorher zeigt die Testkarte 🔒. In der Vorschau des Studios ist der Test immer offen. |
+| **Bei Nichtbestehen Wiederholungsmodul empfehlen** | Nach einem nicht bestandenen Versuch schlägt das Lernpaket dieses Modul vor (💡) und schaltet es frei, auch wenn *Module der Reihe nach* es sonst sperren würde. |
 
-**So erleben es die Lernenden:** In der Kursübersicht steht unter den Modulen die Karte **🏁 Abschlusstest** mit dem Stand (z. B. *„noch nicht bestanden – bestes Ergebnis 60 % · noch 1 Versuch“*). Sind die Module fertig, führt auch der große Knopf oben direkt zum Test. Jede Frage wird mit **Antwort abgeben** beantwortet. Eine abgegebene Antwort lässt sich nicht mehr ändern. Am Ende stehen Prozent, *bestanden / nicht bestanden* und die Liste der Fragen.
+**So erleben es die Lernenden:** In der Kursübersicht steht unter den Modulen die Karte **🏁 Abschlusstest** mit dem Stand (z. B. *„noch nicht bestanden – bestes Ergebnis 60 % · noch 1 Versuch“*). Sind die Module fertig, führt auch der große Knopf oben direkt zum Test. Jede Frage wird mit **Antwort abgeben** beantwortet und lässt sich danach nicht mehr ändern. Anders bei **am Ende gesammelt abgeben**: Dort blättern sie frei zwischen den Fragen und geben zum Schluss alles mit **✔ Test abgeben** ab. Am Ende stehen Prozent, *bestanden / nicht bestanden* und die Liste der Fragen.
 
 **Was Moodle bekommt:**
 - **Bewertung** = bestes Testergebnis in Prozent (in Moodle bei *Bewertungsmethode* „Höchste Bewertung“ wählen)
-- **Status** = *bestanden*, wenn Test bestanden **und** die nötigen Seiten angesehen. *Nicht bestanden*, wenn alle Versuche verbraucht sind.
+- **Status** = *bestanden*, wenn Test bestanden **und** die nötigen Seiten angesehen (bei einem reinen Test nur das Testergebnis). *Nicht bestanden*, wenn alle Versuche verbraucht sind.
 - **Ergebnis jeder Frage** (auch der Fragen auf den Kursseiten und der Umfragen): in der SCORM-Aktivität unter **Berichte → Interaktionen**
 
 > Der Test ist nur im **Lernpaket für den ganzen Kurs** enthalten, nicht in den Paketen pro Modul. Die Lösungen stehen wie bei allen Fragen nur als Prüfsumme im Lernpaket.
@@ -735,7 +818,7 @@ Ein Test am Ende des Kurses, wie in Moodle-Tests oder iSpring: Fragen aus einem 
 Links unter **WERKZEUGE**. Diese Einträge gibt es bei Kursen und bei Übungen.
 
 ### 🩺 Prüfung & Statistik
-Prüft den ganzen Kurs auf einen Klick und zeigt **Zahlen**: Module, Seiten, Schritte, Wörter, **geschätzte Lerndauer** (150 Wörter pro Minute plus 1 Minute je Video und Frage), Fragen nach Art und Größe der Medien.
+Prüft den ganzen Kurs (bzw. die Übung oder den Test) auf einen Klick und zeigt **Zahlen**: Module, Seiten, Schritte, Wörter, **geschätzte Lerndauer** (150 Wörter pro Minute plus 1 Minute je Video und Frage), Fragen nach Art und Größe der Medien.
 
 **⏱ Geschätzte Dauer (Abschlusstest und Übung):** Das Studio rechnet mit deinen Einstellungen aus, wie lange Lernende ungefähr brauchen – für drei Lerntypen: *sicher im Thema* (ca. 90 % der Antworten beim ersten Mal richtig), *durchschnittlich* (70 %) und *neu im Thema* (50 %).
 - **Abschlusstest:** Zeit pro Versuch und je Frage, aus Fragen pro Versuch, Frageart, Textlänge, Bildern und Rückmeldung. Mit **Zeitlimit** steht dabei, ob es reicht. Dazu kommt ein Vorschlag für ein passendes Zeitlimit.
@@ -767,6 +850,9 @@ Durchsucht Kurstitel, Modultitel und -beschreibungen, Seitentitel, Einleitungen,
 - **Alle ersetzen** ersetzt alles auf einmal. Danach **💾 Speichern**.
 
 Tipp: Vorher unter 🛟 Sicherungen **Jetzt sichern**.
+
+### 💬 Kommentare
+Rückmeldungen beim Durchsehen festhalten, z. B. von Fachleuten: **＋ Neuer Kommentar**, dann wählen, worauf er sich bezieht (Seite bzw. Frage), Text und Namen eintragen. Wie viele Kommentare noch offen sind, steht links im Seitenmenü. Erledigte hakst du ab, ein Klick auf das Ziel springt zur Stelle. Die Kommentare liegen in `kommentare.json` im Ordner und kommen **nicht** ins Lernpaket.
 
 ### 🖨 Druckansicht
 Der ganze Kurs (bzw. der ganze Fragenpool) auf einer langen Seite, zum **Korrekturlesen**, zum Abstimmen mit Fachleuten oder **als PDF**.
@@ -815,7 +901,9 @@ Regel: erst im einen Programm speichern, dann im anderen weitermachen.
 | **Browser fragt jedes Mal nach Erlaubnis** | Das ist normal und dient der Sicherheit. |
 | **Vorschau zeigt keine Bilder** | Studio neu laden (F5) |
 | **Frage lässt sich nicht übernehmen** | Der Editor zeigt gelb an, was fehlt (z. B. keine richtige Antwort markiert). |
-| **Lernende kommen nicht weiter** | Eine Pflichtfrage ist noch nicht richtig beantwortet. Das ist gewollt. Die Pflicht kann im Fragen-Editor abgewählt werden. |
+| **Lernende kommen nicht weiter** | Eine Pflichtfrage ist noch nicht richtig beantwortet oder ein Pflichtvideo noch nicht bis zum Ende angesehen. Das ist gewollt. Die Pflicht kann im Fragen-Editor bzw. am Video (🔒 Pflicht) abgewählt werden. |
+| **Übung „Für heute geschafft“** | Im Lernmodus *Mit Tagesabständen* sind die nächsten Fragen erst an dem genannten Tag wieder fällig. Das ist gewollt. |
+| **Wo sind die Fragen des Tests?** | Links im Seitenmenü unter **🏁 Abschlusstest**. In Kursen mit Modulen dort mit **▸ Fragen** aufklappen. |
 | **Modul ist gesperrt (🔒)** | *Module der Reihe nach* ist eingeschaltet. Erst das vorherige Modul ganz ansehen. |
 | **Kurs gilt nicht als bestanden** | Bei *Bestehen über Fragen* müssen genug Fragen richtig beantwortet sein. Die Übersicht zeigt den Stand. |
 | **Etwas kaputt gemacht** | **🛟 Sicherungen** → älteren Stand **wiederherstellen** |
