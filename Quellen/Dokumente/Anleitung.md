@@ -405,6 +405,8 @@ Mit der **🎨 Freien Folie** gestaltest du eine Seite **wie in PowerPoint**: Te
 3. Oben die **Frageart** wählen (Kapitel 10), dann Frage und Antworten eintragen.
 4. Rechts in der **Vorschau** kannst du die Frage sofort selbst ausprobieren.
 5. Bei Bedarf **Pflichtfrage** anhaken. Dann können die Lernenden erst weiterblättern, wenn die Frage richtig beantwortet ist.
+
+**Pflichtvideo:** Ein Video zum Schritt (Feld links neben dem Text, Knopf **Video**) lässt sich mit **🔒 Pflicht** markieren. Dann geht es erst weiter, wenn das Video bis zum Ende angesehen ist. Vorspulen über das schon Gesehene hinaus ist gesperrt. Unter dem Video steht ein Hinweis, nach dem Ansehen „✓ Video angesehen“. Moodle merkt sich das, beim nächsten Besuch ist die Seite frei. Das geht nur mit Videos aus dem eigenen Ordner, nicht mit YouTube.
 6. **Übernehmen.** Im Text erscheint ein Platzhalter-Kasten mit **✎ Bearbeiten** und **🗑**.
 7. **💾 Speichern.**
 
@@ -483,7 +485,7 @@ Unter den Fragearten steht im Editor immer ein Satz, wofür die gewählte Art ge
 - `[[Puls|Herzschlag]]`: Beide Schreibweisen gelten als richtig.
 - Groß-/Kleinschreibung wird nur beachtet, wenn du das Häkchen setzt.
 
-Jede Frage kann ein **Bild zur Frage** und eine **Rückmeldung** bekommen, z. B. eine Erklärung, die nach dem Antworten erscheint. Solange etwas fehlt, zeigt der Editor gelb an, was noch nicht fertig ist.
+Jede Frage kann ein **Bild oder Video zur Frage** (Knöpfe **🖼 Bild wählen** und **🎬 Video wählen**) und eine **Rückmeldung** bekommen, z. B. eine Erklärung, die nach dem Antworten erscheint. Solange etwas fehlt, zeigt der Editor gelb an, was noch nicht fertig ist.
 
 ---
 
@@ -554,7 +556,7 @@ Eine **Übung** ist ein Fragenpool. Jede Frage muss mehrmals **hintereinander** 
 | Eintrag | Inhalt |
 |---|---|
 | **⚙ Übung** | Titel, Einleitung, *so oft richtig* (z. B. 3×), *bestanden ab* (z. B. 80 %), *Fragen pro Person* (z. B. 50 aus 400), Mischen, Lösung zeigen, Zurücksetzen erlauben, **Test-ID und Schlüssel** |
-| **📥 Fragen importieren / sichern** | Fragen aus **Moodle-XML**, **GIFT** oder einem **bisherigen Leitner-Lernpaket** übernehmen; den Fragenpool als Moodle-XML sichern |
+| **📥 Fragen importieren / sichern** | Fragen aus **Moodle-XML**, **GIFT**, einer **Excel-Tabelle**, einem **Fragenkatalog als PDF** oder einem **bisherigen Leitner-Lernpaket** übernehmen; den Fragenpool als Moodle-XML sichern |
 | **Werkzeuge** | wie beim Kurs (Kapitel 17) |
 | **Fragenliste** | mit Suchfeld; ⚠ = Frage unvollständig (kommt nicht ins Lernpaket) |
 
@@ -639,7 +641,7 @@ Links auf **🎨 Layout** klicken. Für jedes Layout gibt es diese Knöpfe:
 
 ## 15. Lernpaket für Moodle erstellen
 
-1. Links auf **📦 Lernpaket erstellen** klicken. Das Studio prüft:
+1. Oben in der Kopfleiste (oder links im Seitenmenü) auf **📦 Lernpaket erstellen** klicken. Das Studio prüft:
    - beim Kurs: Module, Seiten, Fragen und Medien
    - bei der Übung: wie viele Fragen vollständig sind
    - Größe des Pakets und fehlende Dateien
@@ -702,18 +704,19 @@ Ein Test am Ende des Kurses, wie in Moodle-Tests oder iSpring: Fragen aus einem 
 1. **Abschlusstest im Lernpaket verwenden** anhaken.
 2. Einstellungen wählen (siehe Tabelle). Darunter steht in einem grünen Kasten in einem Satz, **wie es die Lernenden erleben**.
 3. Fragen in den Pool bringen:
-   - **＋ Neue Frage**: derselbe Fragen-Editor wie auf den Kursseiten (alle Fragearten außer Umfrage und Freitext)
+   - **＋ Neue Frage** (oder links **＋ Frage hinzufügen**): derselbe Fragen-Editor wie auf den Kursseiten (alle Fragearten außer Umfrage und Freitext)
    - **📋 Aus Kursseiten übernehmen**: Fragen von den Seiten ankreuzen, sie werden als **Kopie** übernommen
-   - **📥 Importieren**: Moodle-XML oder GIFT (z. B. aus einer Moodle-Fragensammlung)
-4. **👁 Test ausprobieren** öffnet die Vorschau direkt beim Test.
-5. **💾 Speichern**, dann wie gewohnt **📦 Lernpaket erstellen**.
+   - **📥 Importieren**: Moodle-XML, GIFT (z. B. aus einer Moodle-Fragensammlung) oder ein **Fragenkatalog als PDF**: nummerierte Fragen, darunter die Antworten mit Kästchen (☒ = richtig, ☐ = falsch), a) b) c) oder Spiegelstrichen. Fragen ohne erkennbare Lösung kommen als ⚠ unvollständig herein.
+4. **Fragen bearbeiten:** Die Fragen stehen links im Seitenmenü unter **🏁 Abschlusstest**, genau wie bei einer Übung. Ein Klick öffnet die Frage. Mit **◀ Vorherige / Nächste ▶** (oder Alt + ← / →) blätterst du weiter, mit **⧉ Duplizieren** und **Löschen** änderst du den Pool. Sortieren: Frage mit gedrückter Maustaste ziehen oder ▲ ▼. Über das Suchfeld findest du Fragen schnell. In Lernpaketen mit Modulen klappst du die Liste mit **▸ Fragen** auf und zu.
+5. **👁 Test ausprobieren** öffnet die Vorschau direkt beim Test.
+6. **💾 Speichern**, dann wie gewohnt **📦 Lernpaket erstellen**.
 
 | Einstellung | Bedeutung |
 |---|---|
 | **Fragen pro Versuch** | so viele Fragen werden zufällig aus dem Pool gezogen. 0 = alle. Tipp: mehr Fragen im Pool als pro Versuch, dann sieht jeder Versuch anders aus. |
 | **Bestanden ab … % richtig** | z. B. 80 % bei 10 Fragen = mindestens 8 richtig |
 | **Anzahl Versuche** | 0 = unbegrenzt. Ein Versuch zählt, sobald er gestartet ist. |
-| **Rückmeldung** | **Erst am Ende** (wie eine Prüfung: danach eine Liste mit ✓/✗ je Frage) oder **nach jeder Frage** (mit Lösung, eher zum Üben) |
+| **Rückmeldung** | **Erst am Ende** (wie eine Prüfung: danach eine Liste mit ✓/✗ je Frage), **nach jeder Frage** (mit Lösung, eher zum Üben) oder **am Ende gesammelt abgeben** (wie eine Klausur: frei zwischen den Fragen blättern – mit ‹ Vorherige / Nächste › und den Fragenummern unten –, Antworten bis zur Abgabe ändern, dann **✔ Test abgeben**; unbeantwortete Fragen zählen als falsch) |
 | **Erst freischalten, wenn alle Module abgeschlossen sind** | Vorher zeigt die Testkarte 🔒. In der Vorschau des Studios ist der Test immer offen. |
 
 **So erleben es die Lernenden:** In der Kursübersicht steht unter den Modulen die Karte **🏁 Abschlusstest** mit dem Stand (z. B. *„noch nicht bestanden – bestes Ergebnis 60 % · noch 1 Versuch“*). Sind die Module fertig, führt auch der große Knopf oben direkt zum Test. Jede Frage wird mit **Antwort abgeben** beantwortet. Eine abgegebene Antwort lässt sich nicht mehr ändern. Am Ende stehen Prozent, *bestanden / nicht bestanden* und die Liste der Fragen.
@@ -733,6 +736,12 @@ Links unter **WERKZEUGE**. Diese Einträge gibt es bei Kursen und bei Übungen.
 
 ### 🩺 Prüfung & Statistik
 Prüft den ganzen Kurs auf einen Klick und zeigt **Zahlen**: Module, Seiten, Schritte, Wörter, **geschätzte Lerndauer** (150 Wörter pro Minute plus 1 Minute je Video und Frage), Fragen nach Art und Größe der Medien.
+
+**⏱ Geschätzte Dauer (Abschlusstest und Übung):** Das Studio rechnet mit deinen Einstellungen aus, wie lange Lernende ungefähr brauchen – für drei Lerntypen: *sicher im Thema* (ca. 90 % der Antworten beim ersten Mal richtig), *durchschnittlich* (70 %) und *neu im Thema* (50 %).
+- **Abschlusstest:** Zeit pro Versuch und je Frage, aus Fragen pro Versuch, Frageart, Textlänge, Bildern und Rückmeldung. Mit **Zeitlimit** steht dabei, ob es reicht. Dazu kommt ein Vorschlag für ein passendes Zeitlimit.
+- **Übung:** Die Übung wird nach den Leitner-Regeln durchgespielt: Fragen pro Person, so oft richtig in Folge, Bestehensgrenze, Lösung zeigen, *Sofort weiter* oder *Tagesabstände*. Du siehst die Antworten und die Zeit bis „bestanden“ und bis alle Fragen gemeistert sind, bei Tagesabständen auch, auf wie viele Tage sich das verteilt. Bei mehreren Themenfeldern steht die Dauer je Themenfeld dabei.
+- Die Dauer steht auch direkt in den Einstellungen von Test und Übung und ändert sich dort sofort mit.
+- Es ist ein **Richtwert**. Wie lange jemand wirklich braucht, hängt von Vorwissen und Tempo ab.
 
 Die Liste darunter ist nach Wichtigkeit sortiert:
 

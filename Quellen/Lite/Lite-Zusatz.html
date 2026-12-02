@@ -240,9 +240,10 @@ function baumZeigen() {
   });
   h += `<div class="baum-seite"><button type="button" class="baum-mini" data-tun="pptImport" title="Folien einer PowerPoint-Präsentation als weitere Seiten anhängen">📥 Folien aus PowerPoint hinzufügen</button></div>`;
   const t = kursTest();
-  h += '<div class="baum-titel">② Abschlusstest (freiwillig)</div>' + oben('test', t.aktiv ? `🏁 ${esc(t.titel)} <span class="hint">(${t.fragen.length} Fragen)</span>` : '🏁 Abschlusstest <span class="hint">(aus)</span>');
+  h += '<div class="baum-titel">② Abschlusstest (freiwillig)</div>' + oben('test', t.aktiv ? `🏁 ${esc(t.titel)} <span class="hint">(${t.fragen.length} Fragen)</span>` : '🏁 Abschlusstest <span class="hint">(aus)</span>') + (t.aktiv ? testFragenBaum() : '');
   h += '<div class="baum-titel">③ Fertigstellen</div>' + oben('kurs', `⚙ Titel, Begrüßung und Aussehen${UNGESPEICHERT ? ' <span class="punkt-geaendert">●</span>' : ''}`) + oben('paket', '📦 Für Moodle speichern');
   $('baum').innerHTML = h;
+  testFragenBaumVerbinden();
 }
 
 // ── Lite: Ansichten, die es hier nicht gibt, führen zur passenden einfachen Ansicht ──
@@ -364,31 +365,27 @@ function testAnsicht() {
   const t = kursTest(), alle = t.fragen.map(id => FRAGEN_DB[id]).filter(Boolean), fertig = testFragen(true).length;
   $('editor').innerHTML = `<h1>🏁 Abschlusstest</h1>
     <p class="lead">Freiwillig: ein paar Fragen am Ende des Lernpakets. Das Ergebnis geht als Bewertung an Moodle.</p>
+    ${t.aktiv ? testUebersichtHtml(alle, fertig) : ''}
     <div class="kasten">
       <label class="wahl"><input type="checkbox" id="tAktiv"${t.aktiv ? ' checked' : ''}> <span><b>Abschlusstest verwenden</b></span></label>
       <div id="tFelder"${t.aktiv ? '' : ' class="hidden"'}>
         <div class="zeile"><div><label for="tTitel">Titel</label><input type="text" id="tTitel" value="${esc(t.titel)}" spellcheck="true"></div>
         <div><label for="tBestehen">Bestanden ab … % richtig</label><input type="number" id="tBestehen" min="1" max="100" value="${t.bestehen}"></div></div>
+        <label class="wahl" style="margin-top:10px;"><input type="checkbox" id="tGesammelt"${t.rueckmeldung === 'gesammelt' ? ' checked' : ''}> <span><b>Antworten erst am Ende gesammelt abgeben</b> <span class="hint">– Teilnehmende blättern frei zwischen den Fragen und können Antworten bis zur Abgabe ändern</span></span></label>
         <div class="msg" id="tZusammen" style="margin-top:10px;"></div>
       </div>
     </div>
     <div id="tFragenTeil"${t.aktiv ? '' : ' class="hidden"'}>
-    <h2>Fragen <span class="hint">(${alle.length}${alle.length - fertig ? `, davon <b style="color:#d9a441">${alle.length - fertig} unvollständig</b> – kommen nicht ins Lernpaket` : ''})</span></h2>
+    <h2>Fragen hinzufügen und ausprobieren</h2>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
       <button type="button" id="tNeu">＋ Neue Frage</button>
       <button type="button" class="sec" id="tProbe"${fertig ? '' : ' disabled title="Erst Fragen anlegen"'}>👁 Test ausprobieren</button>
     </div>
-    <div class="kasten" id="tListe">${alle.length ? alle.map((q, i) => {
-      const ty = FRAGE_TYPEN[q.typ] || {}, f = frageFehler(q);
-      return `<div class="ff-eintrag" style="padding:4px 0;border-bottom:1px solid var(--linie);"><span class="ff-nr">${i + 1}</span><span title="${esc(ty.name || '')}" style="width:22px;text-align:center;">${ty.icon || '?'}</span>
-        <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(frageKurztext(q))}">${esc(frageKurztext(q)) || '<i>(noch ohne Text)</i>'}${f.length ? ` <span style="color:#d9a441" title="${esc(f.join(' · '))}">⚠ unvollständig</span>` : ''}</span>
-        <button type="button" class="sec klein" data-t-tun="bearbeiten" data-id="${esc(q.id)}">✎ Bearbeiten</button><button type="button" class="sec klein" data-t-tun="weg" data-id="${esc(q.id)}" title="Frage löschen">🗑</button></div>`;
-    }).join('') : '<p class="hint" style="margin:0;">Noch keine Fragen. Mit <b>＋ Neue Frage</b> geht es los: Frage eintippen, Antworten eintragen, die richtige ankreuzen.</p>'}</div>
     </div>
     <div class="lite-blaettern"><button type="button" id="tZumPaket">📦 Weiter: für Moodle speichern →</button></div>`;
   const zusammen = () => {
     const n = testFragen(true).length, ok = Math.ceil(n * t.bestehen / 100);
-    $('tZusammen').innerHTML = n ? `<b>So erleben es die Teilnehmenden:</b> ${n} Frage${n === 1 ? '' : 'n'} in zufälliger Reihenfolge · bestanden ab ${t.bestehen} % (mindestens ${ok} richtig) · Ergebnis am Ende · beliebig viele Versuche.` : 'Noch keine vollständigen Fragen – bitte unten Fragen anlegen.';
+    $('tZusammen').innerHTML = n ? `<b>So erleben es die Teilnehmenden:</b> ${n} Frage${n === 1 ? '' : 'n'} in zufälliger Reihenfolge · bestanden ab ${t.bestehen} % (mindestens ${ok} richtig) · Ergebnis am Ende${t.rueckmeldung === 'gesammelt' ? ' (Antworten bis zur Abgabe änderbar)' : ''} · beliebig viele Versuche · ${testDauerKurz()}.` : 'Noch keine vollständigen Fragen – bitte Fragen anlegen.';
     $('tZusammen').className = 'msg ' + (n ? 'ok' : 'warn');
   };
   zusammen();
@@ -396,14 +393,10 @@ function testAnsicht() {
   const nachAenderung = () => { neu(); testAnsicht(); baumZeigen(); };
   $('tAktiv').onchange = e => { t.aktiv = e.target.checked; nachAenderung(); };
   $('tTitel').oninput = e => { t.titel = e.target.value; neu(); };
+  $('tGesammelt').onchange = e => { t.rueckmeldung = e.target.checked ? 'gesammelt' : 'ende'; neu(); zusammen(); };
   $('tBestehen').oninput = e => { const v = parseInt(e.target.value, 10); t.bestehen = isNaN(v) ? 80 : Math.max(1, Math.min(100, v)); neu(); zusammen(); };
-  $('tNeu').onclick = () => frageImFenster(neueFrage('single', neueFragenId()), q => { FRAGEN_DB[q.id] = q; t.fragen.push(q.id); nachAenderung(); }, 'test');
-  $('tListe').onclick = e => {
-    const b = e.target.closest('[data-t-tun]'); if (!b) return;
-    const id = b.dataset.id, q = FRAGEN_DB[id], i = t.fragen.indexOf(id);
-    if (b.dataset.tTun === 'bearbeiten' && q) frageImFenster(q, q2 => { FRAGEN_DB[id] = q2; nachAenderung(); }, 'test');
-    if (b.dataset.tTun === 'weg' && confirm('Diese Frage löschen?')) { t.fragen.splice(i, 1); delete FRAGEN_DB[id]; nachAenderung(); }
-  };
+  $('tNeu').onclick = testFrageNeu;
+  testUebersichtVerbinden();
   $('tProbe').onclick = async () => {
     const w = window.open('', '_blank');
     if (!w) return alert('Bitte Pop-ups für diese Seite erlauben.');
@@ -461,5 +454,6 @@ function paketAnsicht() {
 
 document.title = VARIANTE.liteName + ' ' + STUDIO_VERSION;
 AUSWAHL = { art: 'start' };
+if ($('btnPaketKopf')) { $('btnPaketKopf').textContent = '📦 Für Moodle speichern'; $('btnPaketKopf').title = 'ZIP-Datei für Moodle speichern'; }
 startZeigen();
 </script>

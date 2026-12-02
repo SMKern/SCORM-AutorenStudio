@@ -145,6 +145,7 @@ body { margin: 0; background: var(--seite); color: var(--text); font-family: var
 .sl-eintrag.fertig::after { content: " ✓"; }
 .sl-eintrag.gesperrt { opacity: .5; cursor: not-allowed; }
 .seitenleiste[hidden] { display: none; }
+.leiste-punkte[hidden], .leiste-fortschritt[hidden] { display: none; }   /* sonst gewinnt display:flex */
 @media (max-width: 760px) {
   .kurs-rahmen { flex-direction: column; align-items: stretch; }
   .inhalt { width: 100%; max-width: 100%; box-sizing: border-box; }
@@ -404,6 +405,10 @@ body { margin: 0; background: var(--seite); color: var(--text); font-family: var
 .test-knoepfe { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; margin-top: 18px; }
 .test-frage .lm-frage { margin: 4px 0 !important; }
 .test-kopfzeile { font-size: 14px; margin-top: 8px; }
+.test-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(0, 0, 0, .08); }
+.test-chip { min-width: 36px; height: 36px; padding: 0 6px; border-radius: 8px; border: 1px solid rgba(0, 0, 0, .2); background: #fff; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.test-chip.fertig { background: var(--hauptfarbe); border-color: var(--hauptfarbe); color: #fff; }
+.test-chip.an { outline: 3px solid var(--hauptfarbe); outline-offset: 2px; }
 .test-zeit { font-weight: 700; }
 .test-zeit.knapp { color: var(--warnung); }
 .test-ergebnis { text-align: center; padding: 6px 0 2px; }
@@ -419,6 +424,9 @@ body { margin: 0; background: var(--seite); color: var(--text); font-family: var
 
 /* Bilder im Inhalt vergrößerbar machen (Lupe) – nur aktiv, wenn EINSTELLUNGEN.bildLupe nicht ausgeschaltet ist */
 .lupe-an [data-lm="text"] img, .lupe-an [data-lm="medium"] img { cursor: zoom-in; }
+/* Freie Folien: Lupe nur ohne Animation (sonst heißt Klick „nächste Animation“), Hintergrundbild nie */
+.lupe-an [data-lm-ia="folie"] img { cursor: inherit; }
+.lupe-an [data-lm-ia="folie"][data-fo-lupe] [data-ia-teil] img { cursor: zoom-in; }
 .lupe-overlay { position: fixed; inset: 0; background: rgba(10,8,12,.88); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; cursor: zoom-out; animation: lupeEin .15s ease; }
 .lupe-overlay img { max-width: 94vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
 @keyframes lupeEin { from { opacity: 0; } to { opacity: 1; } }
@@ -500,6 +508,7 @@ body { margin: 0; background: var(--seite); color: var(--text); font-family: var
     hUmfrage: 'Deine Meinung ist gefragt – hier gibt es kein Richtig oder Falsch.', hUmfrageMehr: 'Deine Meinung ist gefragt – mehrere Antworten sind möglich.',
     hFrei: 'Schreib deine Antwort in das Feld.', absenden: 'Absenden',
     danke: '<b>Danke!</b> Deine Antwort wurde gespeichert.', schonTeilgenommen: '✓ Du hast hier schon geantwortet. Danke!',
+    videoPflicht: '🔒 Pflichtvideo – bitte bis zum Ende ansehen, um weiterzumachen.', videoGesehen: '✓ Video angesehen.', videoGesperrt: 'Bitte zuerst das Video bis zum Ende ansehen – dann geht es weiter.',
     gespeichert: 'Antwort gespeichert.', platz: 'Platz',
     hFreitext: 'Schreib deine Antwort auf und vergleiche sie dann mit der Musterlösung.', musterZeigen: 'Musterlösung zeigen', muster: 'Musterlösung',
     selbstFrage: 'Stimmt deine Antwort mit der Musterlösung überein?', selbstJa: '✓ Ja, hatte ich richtig', selbstNein: '✗ Nein, noch nicht',
@@ -566,6 +575,7 @@ body { margin: 0; background: var(--seite); color: var(--text); font-family: var
     '.fe-bild .fe-ziel .fe-ablage{min-height:0;justify-content:center}.fe-bild .fe-chip{font-size:12px;padding:3px 9px}.fe-zielnr{position:absolute;top:-10px;left:-10px;width:20px;height:20px;border-radius:50%;background:var(--fe-a);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}' +
     '.fe-lt{line-height:2.2;font-size:15px}.fe-luecke{font:inherit;font-size:15px;border:none;border-bottom:2px solid var(--fe-a);background:#f6f6f6;border-radius:6px 6px 0 0;padding:2px 6px;margin:0 3px;width:9em}' +
     '.fe-luecke.ok{border-color:#1d7a4a;background:#e3f3ea}.fe-luecke.nok{border-color:#b3261e;background:#fbe8e7}.fe-loes{font-size:12px;color:#1d7a4a;font-weight:700;margin-right:4px}' +
+    '.fe-video-info{font-size:13px;color:#666;margin:6px 0 10px}.fe-video-info.fe-video-ok{color:#2e7d32;font-weight:700}.fe-video-info.fe-erinnern{color:#b3261e;font-weight:700;animation:fe-blink 1s 2}' +
     '.lm-frage.fe-erinnern{animation:fe-blink 1s 2}@keyframes fe-blink{50%{box-shadow:0 0 0 4px var(--hauptfarbe,#2b5d8a)}}' +
     '.lm-frage.fe-aktiv>[data-reihe],.lm-frage.fe-aktiv>[data-zahl],.lm-frage.fe-aktiv>[data-klick],.lm-frage.fe-aktiv>[data-frei]{display:none!important}' +
     // Reihenfolge
@@ -703,6 +713,9 @@ body { margin: 0; background: var(--seite); color: var(--text); font-family: var
     var feld = el('div', ''); ui.appendChild(feld);
     var knoepfe = el('div', 'fe-knoepfe'), pruefKnopf = el('button', 'fe-knopf', opt.knopfText || (umfrage ? T.absenden : T.pruefen));
     pruefKnopf.type = 'button'; knoepfe.appendChild(pruefKnopf); ui.appendChild(knoepfe);
+    // opt.offen (Abschlusstest „gesammelt abgeben“): kein eigener Knopf – das Programm wertet mit ctrl.pruefen() aus, die Antwort bleibt änderbar
+    ctrl.pruefen = function () { pruefKnopf.click(); };
+    if (opt.offen) knoepfe.style.display = 'none';   // nicht hidden: .fe-knoepfe hat display:flex
     var meldung = el('div', ''); ui.appendChild(meldung);
     var fb = kinderMit(f, 'data-fb')[0];
     var fbEl = kinderMit(f, 'data-ft')[0];
@@ -713,6 +726,10 @@ body { margin: 0; background: var(--seite); color: var(--text); font-family: var
     function melden(art, html) { meldung.className = 'fe-meldung ' + art; meldung.innerHTML = html; }
     function leeren() { meldung.className = ''; meldung.innerHTML = ''; }
     function ergebnis(richtig, loesungHtml) {
+      if (opt.verdeckt && opt.offen) {     // gesammelt abgeben: Ergebnis merken, nichts sperren, nichts anzeigen
+        if (opt.onErgebnis) opt.onErgebnis(richtig, ctrl);
+        return;
+      }
       if (opt.verdeckt) {                  // Abschlusstest: nur speichern, nichts verraten
         ctrl.gesperrt = true; pruefKnopf.disabled = true; if (richtig) ctrl.geloest = true;
         melden('info', T.gespeichert);
@@ -1786,7 +1803,7 @@ body { margin: 0; background: var(--seite); color: var(--text); font-family: var
       else beginn = (vorher ? vorher.beginn : 0) + verz;
       vorher = { t: t, art: q.anim, beginn: beginn, dauer: dauer }; akt.el.push(vorher);
     });
-    if (!gruppen.length) return;
+    if (!gruppen.length) { b.setAttribute('data-fo-lupe', '1'); return; }   // keine Animation → Bilder dürfen per Klick vergrößert werden (Lupe im Lernpaket, 3.58.1)
     var naechste = 0, knopf = null;
     var verstecken = function () { gruppen.forEach(function (g) { g.el.forEach(function (x) { x.t.style.animation = ''; x.t.classList.add('ia-fo-weg'); }); }); naechste = 0; };
     var spielen = function () {
@@ -1832,17 +1849,35 @@ body { margin: 0; background: var(--seite); color: var(--text); font-family: var
         if ((r || r === null) && opt.onGeloest) opt.onGeloest(id);
       } });
     });
+    videosStarten(wurzel || document, opt);
     bausteineStarten(wurzel);
+  }
+  // Pflichtvideos (<video data-lm-pflicht="1">): Weiter erst, wenn bis zum Ende angesehen; Vorspulen über das Gesehene hinaus ist gesperrt.
+  // opt.videos = schon angesehene Videos { Kennung: 1 }, opt.onVideo(Kennung) = gerade zu Ende angesehen
+  function videoKennung(v) { return 'v' + h53('video|' + (v.getAttribute('src') || ''), 3); }
+  function videosStarten(wurzel, opt) {
+    alle(wurzel, 'video[data-lm-pflicht="1"]').forEach(function (v) {
+      if (v.feVideo) return;
+      v.feVideo = true;
+      var k = videoKennung(v), weit = 0, info = el('div', 'fe-video-info', T.videoPflicht);
+      v.feInfo = info; v.parentNode.insertBefore(info, v.nextSibling);
+      var fertig = function () { v.feGesehen = true; info.className = 'fe-video-info fe-video-ok'; info.textContent = T.videoGesehen; };
+      if (opt.videos && opt.videos[k]) fertig();
+      v.addEventListener('timeupdate', function () { if (!v.seeking && v.currentTime > weit && v.currentTime - weit < 3) weit = v.currentTime; });
+      v.addEventListener('seeking', function () { if (!v.feGesehen && v.currentTime > weit + 1) v.currentTime = weit; });
+      v.addEventListener('ended', function () { if (v.feGesehen) return; fertig(); if (opt.onVideo) { try { opt.onVideo(k); } catch (e) { } } });
+    });
   }
   // Gibt die erste noch offene Pflichtfrage im Bereich zurück (oder null)
   function offen(bereich) {
     if (!bereich) return null;
-    var l = alle(bereich, '[data-frage][data-pflicht="1"]');
-    for (var i = 0; i < l.length; i++) if (!(l[i].feCtrl && l[i].feCtrl.geloest)) return l[i];
+    var l = alle(bereich, '[data-frage][data-pflicht="1"], video[data-lm-pflicht="1"]');
+    for (var i = 0; i < l.length; i++) if (l[i].tagName === 'VIDEO' ? (l[i].feVideo && !l[i].feGesehen) : !(l[i].feCtrl && l[i].feCtrl.geloest)) return l[i];
     return null;
   }
   function erinnern(f) {
     try { f.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { }
+    if (f.tagName === 'VIDEO') { var i = f.feInfo; if (i) { i.textContent = T.videoGesperrt; i.classList.remove('fe-erinnern'); void i.offsetWidth; i.classList.add('fe-erinnern'); } return; }
     f.classList.remove('fe-erinnern'); void f.offsetWidth; f.classList.add('fe-erinnern');
     if (f.feCtrl) { var m = f.querySelector('.fe-ui > div:last-child'); if (m && !f.feCtrl.geloest) { m.className = 'fe-meldung info'; m.innerHTML = T.gesperrt; } }
   }
@@ -1908,6 +1943,7 @@ var TEXTE = {
   knopfStart:        "Kurs starten",
   knopfFortsetzen:   "Weiter bei Modul {nr}, Seite {seite}",
   modulNeu:          "noch nicht begonnen",
+  testStandRein:     "Bisher bestes Ergebnis: <b>{prozent} %</b>",
   modulStand:        "{gesehen} von {seiten} Seiten angesehen",
   modulFertig:       "✓ fertig",
   modulTeile:        "{teile} Teile · ",
@@ -1962,6 +1998,13 @@ var TEXTE = {
   testFaktFrei:      "🔁 beliebig viele Versuche",
   testFaktEnde:      "💬 Auswertung am Ende",
   testFaktSofort:    "💬 Rückmeldung nach jeder Frage",
+  testFaktGesammelt: "✍ Abgabe am Ende – Antworten bis dahin änderbar",
+  testHinweisGesammelt: "Beantworte die Fragen in beliebiger Reihenfolge. Mit „‹ Vorherige Frage“, „Nächste Frage ›“ und den Nummern unten kommst du jederzeit zu jeder Frage zurück und kannst Antworten ändern. Erst mit „Test abgeben“ wird ausgewertet.",
+  testVorige:        "‹ Vorherige Frage",
+  testAbgebenAlle:   "✔ Test abgeben",
+  testAbgebenFrage:  "Test jetzt abgeben? Danach lassen sich die Antworten nicht mehr ändern.",
+  testOffenFrage:    "Noch {offen} Frage(n) ohne Antwort – sie zählen als falsch. Trotzdem abgeben?",
+  testBeantwortet:   "{beantwortet} von {anzahl} beantwortet",
   testFaktZeit:      "⏱ {min} Minuten Zeit",
   testZeitUebrig:    "⏱ noch {zeit}",
   testZeitAbgelaufen:"⏱ Die Zeit ist abgelaufen – der Test wurde automatisch abgegeben.",
@@ -2037,7 +2080,10 @@ var TEXTE = {
   function lupeAnbinden(wurzel) {
     wurzel.addEventListener('click', function (ev) {
       var bild = ev.target;
-      if (!bild || bild.tagName !== 'IMG' || bild.closest('[data-frage]') || bild.closest('[data-lm-ia="folie"]')) return;   // Folien: Klick = nächste Animation
+      if (!bild || bild.tagName !== 'IMG' || bild.closest('[data-frage]')) return;
+      // Freie Folie: nur Bilder ohne Animation auf der Folie (sonst Klick = nächste Animation), nie das Hintergrundbild
+      var folie = bild.closest('[data-lm-ia="folie"]');
+      if (folie && (!folie.hasAttribute('data-fo-lupe') || !bild.closest('[data-ia-teil]'))) return;
       if (!bild.closest('[data-lm="text"],[data-lm="medium"]')) return;
       var ueberlagerung = document.createElement('div');
       ueberlagerung.className = 'lupe-overlay';
@@ -2240,7 +2286,7 @@ var TEXTE = {
       versuche: Math.max(0, parseInt(EIN.test.versuche, 10) || 0),
       zeitlimit: Math.max(0, Math.min(600, parseInt(EIN.test.zeitlimit, 10) || 0)),
       wiederholungModul: /^[A-Za-z0-9_-]*$/.test(EIN.test.wiederholungModul || '') ? EIN.test.wiederholungModul : '',
-      sofort: EIN.test.rueckmeldung === 'sofort', nachModulen: EIN.test.nachModulen !== false
+      sofort: EIN.test.rueckmeldung === 'sofort', gesammelt: EIN.test.rueckmeldung === 'gesammelt', nachModulen: EIN.test.nachModulen !== false
     };
   }
   if (testEl) testEl.parentNode.removeChild(testEl);
@@ -2358,6 +2404,7 @@ var TEXTE = {
           if (o.p) S.p = +o.p || 0;
           if (o.b && typeof o.b === 'object') S.b = o.b;
           if (o.s && typeof o.s === 'object') S.s = o.s;
+          if (o.v && typeof o.v === 'object') S.v = o.v;
         }
       } catch (e) {}
     }
@@ -2369,7 +2416,8 @@ var TEXTE = {
     if (S.t) d.t = S.t;                               // „t“ = Abschlusstest: v Versuche, b bestes Ergebnis in %, ok bestanden
     if (S.p) d.p = S.p;                                // „p“ = Punkte (Gamification)
     if (S.b && Object.keys(S.b).length) d.b = S.b;     // „b“ = freigeschaltete Abzeichen
-    if (S.s && Object.keys(S.s).length) d.s = S.s;     // „s“ = Ausgang je Fallszenario (gut/neutral/schlecht)
+    if (S.s && Object.keys(S.s).length) d.s = S.s;
+    if (S.v && Object.keys(S.v).length) d.v = S.v;     // „v“ = zu Ende angesehene Pflichtvideos     // „s“ = Ausgang je Fallszenario (gut/neutral/schlecht)
     return 'K1' + JSON.stringify(d);
   }
 
@@ -2491,16 +2539,16 @@ var TEXTE = {
   }
   // 0–100: Mittel aus Seitenfortschritt, Fragen- und Testergebnis sowie Fallszenarien (nur was im Kurs vorkommt)
   function handlungssicherheit() {
-    var st = zaehlen(), teile = [st.prozent];
+    var st = zaehlen(), teile = st.seiten ? [st.prozent] : [];   // reiner Test ohne Seiten: nur das Testergebnis zählt
     if (FRAGEN_IDS.length) teile.push(st.fprozent);
-    if (TEST && S.t && S.t.v) teile.push(S.t.b);
+    if (TEST && ((S.t && S.t.v) || !st.seiten)) teile.push(S.t ? S.t.b : 0);
     var sk = Object.keys(S.s || {});
     if (sk.length) {
       var summe = 0;
       sk.forEach(function (k) { summe += S.s[k] === 'gut' ? 100 : S.s[k] === 'schlecht' ? 20 : 60; });
       teile.push(Math.round(summe / sk.length));
     }
-    var prozent = Math.round(teile.reduce(function (a, b) { return a + b; }, 0) / teile.length);
+    var prozent = teile.length ? Math.round(teile.reduce(function (a, b) { return a + b; }, 0) / teile.length) : 0;
     var farbe = prozent >= 80 ? 'var(--fertig)' : prozent >= 50 ? 'var(--warnung)' : 'var(--gefahr)';
     return { prozent: prozent, farbe: farbe };
   }
@@ -2539,6 +2587,11 @@ var TEXTE = {
     });
     var tb = sl.querySelector('[data-test]'); if (tb) tb.classList.toggle('an', aktuell === -2);
   }
+  // Balken mit „x von y Seiten angesehen“ – bei einem reinen Test (ohne Seiten) stattdessen das bisher beste Ergebnis
+  function seitenStand(st) {
+    if (st.seiten) return '<div class="balken"><span style="width:' + st.prozent + '%"></span></div>' + T('stand', st);
+    return TEST && S.t && S.t.v ? '<div class="balken"><span style="width:' + S.t.b + '%"></span></div>' + T('testStandRein', { prozent: S.t.b }) : '';
+  }
   // Dashboard-Inhalt der Übersicht (Hero-Karte, Kennzahlen, Lernstand) für „uebersichtStil: seitenleiste“
   function dashboardHtml(st) {
     var fort = fortsetzenZiel(), ts = TEST ? testStand() : null;
@@ -2549,12 +2602,13 @@ var TEXTE = {
       (EIN.einleitung ? '<p class="ue-hero-text">' + esc(EIN.einleitung) + '</p>' : '') +
       '<div class="ue-hero-knoepfe"><button type="button" class="knopf" id="knopfStart">' +
       (zumTest ? T('knopfZumTest') : fort ? T('knopfFortsetzen', { nr: fort.i + 1, seite: fort.seite }) : T('knopfStart')) + '</button></div></div>';
-    html += '<div class="kennzahlen"><div class="kz-karte"><div class="kz-zahl">' + MODULE.length + '</div><div class="kz-label">' + T('kzLernabschnitte') + '</div></div>';
+    html += '<div class="kennzahlen">';
+    if (st.seiten) html += '<div class="kz-karte"><div class="kz-zahl">' + MODULE.length + '</div><div class="kz-label">' + T('kzLernabschnitte') + '</div></div>';
     if (FRAGEN_IDS.length) html += '<div class="kz-karte"><div class="kz-zahl">' + FRAGEN_IDS.length + '</div><div class="kz-label">' + T('kzUebungsfragen') + '</div></div>';
     var bestehen = TEST ? TEST.bestehen : FRAGEN_NOETIG;
     if (bestehen) html += '<div class="kz-karte"><div class="kz-zahl">' + bestehen + ' %</div><div class="kz-label">' + T('kzBestehensgrenze') + '</div></div>';
     html += '</div>';
-    html += '<div class="lernstand-karte"><h2>' + T('lernstandTitel') + '</h2><div class="balken"><span style="width:' + st.prozent + '%"></span></div>' + T('stand', st) +
+    html += '<div class="lernstand-karte"><h2>' + T('lernstandTitel') + '</h2>' + seitenStand(st) +
       (FRAGEN_NOETIG && st.fragen ? '<br>' + T('fragenStand', st) : '');
     if (st.fertig) html += '<div class="fertig-meldung" style="margin-top:14px;">' + T(TEST ? 'kursFertigTest' : FRAGEN_NOETIG && st.fragen ? 'kursFertigFragen' : 'kursFertig') +
       (EIN.zertifikat ? ' <button type="button" class="knopf knopf-zweit" id="knopfZertifikat">' + T('knopfZertifikat') + '</button>' : '') + '</div>';
@@ -2673,7 +2727,7 @@ var TEXTE = {
         html += '<div class="fertig-meldung">' + T(TEST ? 'kursFertigTest' : FRAGEN_NOETIG && st.fragen ? 'kursFertigFragen' : 'kursFertig') +
           (EIN.zertifikat ? ' <button type="button" class="knopf knopf-zweit" id="knopfZertifikat">' + T('knopfZertifikat') + '</button>' : '') + '</div>';
       }
-      html += '<div class="ue-zeile"><div class="ue-stand"><div class="balken"><span style="width:' + st.prozent + '%"></span></div>' + T('stand', st) +
+      html += '<div class="ue-zeile"><div class="ue-stand">' + seitenStand(st) +
         (FRAGEN_NOETIG && st.fragen ? '<br>' + T('fragenStand', st) : '') + '</div>';
       var ts = TEST ? testStand() : null;
       fort = fortsetzenZiel();
@@ -2787,6 +2841,7 @@ var TEXTE = {
   // Leiste und Fußleiste auf den aktuellen Stand bringen
   function anzeigeAktualisieren() {
     var st = zaehlen();
+    $('leisteFortschritt').hidden = !st.seiten;   // reiner Test: kein Seitenfortschritt
     $('leisteBalken').style.width = st.prozent + '%';
     $('leisteProzent').textContent = st.prozent + ' %';
     if (PUNKTE_AN) { $('leistePunkte').hidden = false; $('leistePunkteZahl').textContent = S.p || 0; }
@@ -2962,12 +3017,12 @@ var TEXTE = {
     if (ts.zu) { hinweis('warnung', T('testGesperrtHinweis')); return; }
     var w = { anzahl: TEST.anzahl, bestehen: TEST.bestehen, nr: ts.versuche + 1, versuche: TEST.versuche, prozent: ts.bestes };
     var fakten = '<div class="test-fakten"><span>' + T('testFaktFragen', w) + '</span><span>' + T('testFaktBestehen', w) + '</span><span>' +
-      (TEST.versuche ? T('testFaktVersuch', { nr: Math.min(w.nr, TEST.versuche), versuche: TEST.versuche }) : T('testFaktFrei')) + '</span><span>' + T(TEST.sofort ? 'testFaktSofort' : 'testFaktEnde') + '</span>' +
+      (TEST.versuche ? T('testFaktVersuch', { nr: Math.min(w.nr, TEST.versuche), versuche: TEST.versuche }) : T('testFaktFrei')) + '</span><span>' + T(TEST.sofort ? 'testFaktSofort' : TEST.gesammelt ? 'testFaktGesammelt' : 'testFaktEnde') + '</span>' +
       (TEST.zeitlimit ? '<span>' + T('testFaktZeit', { min: TEST.zeitlimit }) + '</span>' : '') + '</div>';
     var html = (TEST.einleitung ? '<p class="test-text">' + esc(TEST.einleitung) + '</p>' : '') + fakten;
     if (ts.ok) html += '<div class="fertig-meldung">' + T('testSchonBestanden', w) + '</div>';
     else if (ts.aufgebraucht) html += '<div class="hinweis hinweis-warnung" style="margin:0">' + T('testAufgebraucht') + '</div>';
-    else html += '<p class="test-text" style="font-size:14px">' + T('testHinweis') + '</p>';
+    else html += '<p class="test-text" style="font-size:14px">' + T(TEST.gesammelt ? 'testHinweisGesammelt' : 'testHinweis') + '</p>';
     html += '<div class="test-knoepfe"><button type="button" class="knopf knopf-zweit" id="testZurueck">' + T('knopfZurUebersicht') + '</button>' +
       (!ts.ok && !ts.aufgebraucht ? '<button type="button" class="knopf" id="testLos">' + T(ts.versuche ? 'testNochmal' : 'testStarten') + '</button>' : '') + '</div>';
     testRahmen(html);
@@ -2984,7 +3039,45 @@ var TEXTE = {
     zeitlimitStarten();
     testFrage();
   }
+  // Abschlusstest „gesammelt abgeben“: frei blättern, Antworten bleiben bis zur Abgabe änderbar.
+  // Beim Verlassen einer Frage wird ihre Antwort (verdeckt) ausgewertet und gemerkt – geändert wird sie beim nächsten Verlassen.
+  function testMerken() {
+    var x = LAUF && LAUF.fragen[LAUF.nr];
+    if (!x || !x.ctrl || !x.ctrl.pruefen) return;
+    x.beantwortet = false; x.richtig = false;
+    x.ctrl.pruefen();
+  }
+  function testFrageGesammelt() {
+    var x = LAUF.fragen[LAUF.nr], n = LAUF.fragen.length, letzte = LAUF.nr === n - 1;
+    var beantwortet = LAUF.fragen.filter(function (y) { return y.beantwortet; }).length;
+    var chips = '<div class="test-chips" id="testChips">' + LAUF.fragen.map(function (y, i) {
+      return '<button type="button" class="test-chip' + (i === LAUF.nr ? ' an' : '') + (y.beantwortet ? ' fertig' : '') + '" data-nr="' + i + '" title="' + esc(T('testFrageNr', { nr: i + 1, anzahl: n })) + '">' + (i + 1) + '</button>';
+    }).join('') + '</div>';
+    testRahmen('<div class="test-frage" id="testFrage"></div><div class="test-knoepfe">' +
+      '<button type="button" class="knopf knopf-zweit" id="testAbbruch">' + T('testAbbrechen') + '</button>' +
+      '<button type="button" class="knopf knopf-zweit" id="testVorige"' + (LAUF.nr ? '' : ' disabled') + '>' + T('testVorige') + '</button>' +
+      (letzte ? '' : '<button type="button" class="knopf" id="testWeiter">' + T('testWeiter') + '</button>') +
+      '<button type="button" class="knopf' + (letzte ? '' : ' knopf-zweit') + '" id="testAbgabe">' + T('testAbgebenAlle') + '</button></div>' + chips,
+      '<div class="test-kopfzeile">' + T('testFrageNr', { nr: LAUF.nr + 1, anzahl: n }) + ' · ' + T('testBeantwortet', { beantwortet: beantwortet, anzahl: n }) + (TEST.zeitlimit ? ' <span id="testZeit" class="test-zeit"></span>' : '') + '</div><div class="balken" style="max-width:420px"><span style="width:' + Math.round(beantwortet / n * 100) + '%"></span></div>');
+    $('testFrage').appendChild(x.el);
+    if (TEST.zeitlimit) zeitlimitPruefen();
+    if (!x.beginn) x.beginn = Date.now();
+    x.ctrl = window.FRAGEN.einzeln(x.el, { einmal: true, verdeckt: true, offen: true, loesungZeigen: false,
+      onErgebnis: function (richtig, ctrl) { x.beantwortet = true; x.richtig = !!richtig; x.ctrl = ctrl; } });
+    var gehe = function (nr) { testMerken(); LAUF.nr = nr; testFrage(); nachOben(); };
+    $('testVorige').onclick = function () { if (LAUF.nr > 0) gehe(LAUF.nr - 1); };
+    if ($('testWeiter')) $('testWeiter').onclick = function () { gehe(LAUF.nr + 1); };
+    $('testChips').onclick = function (ev) { var b = ev.target.closest('[data-nr]'); if (b) gehe(Number(b.getAttribute('data-nr'))); };
+    $('testAbgabe').onclick = function () {
+      testMerken();
+      var offen = LAUF.fragen.filter(function (y) { return !y.beantwortet; }).length;
+      if (!window.confirm(offen ? T('testOffenFrage', { offen: offen }) : T('testAbgebenFrage'))) { testFrage(); return; }
+      testAuswerten();
+    };
+    $('testAbbruch').onclick = function () { if (window.confirm(T('testAbbrechenFrage'))) { testMerken(); testAuswerten(); } };
+  }
   function testFrage() {
+    if (TEST.gesammelt) return testFrageGesammelt();
     var x = LAUF.fragen[LAUF.nr], n = LAUF.fragen.length, letzte = LAUF.nr === n - 1;
     testRahmen('<div class="test-frage" id="testFrage"></div><div class="test-knoepfe">' +
       '<button type="button" class="knopf knopf-zweit" id="testAbbruch">' + T('testAbbrechen') + '</button>' +
@@ -3009,6 +3102,11 @@ var TEXTE = {
   function testAuswerten(still) {
     zeitlimitStoppen();
     if (!LAUF || LAUF.fertig) return;
+    if (TEST.gesammelt) {
+      testMerken();
+      // Ergebnis jeder Frage erst jetzt an Moodle melden (vorher konnte sie sich noch ändern)
+      LAUF.fragen.forEach(function (x) { if (x.ctrl) interaktion('test' + LAUF.versuch + '_' + x.el.getAttribute('data-frage'), x.ctrl, !!(x.beantwortet && x.richtig), x.beginn || Date.now()); });
+    }
     LAUF.fertig = true;
     var n = LAUF.fragen.length, r = 0;
     LAUF.fragen.forEach(function (x) { if (x.richtig) r++; });
@@ -3079,6 +3177,7 @@ var TEXTE = {
     // Ergebnis jeder Frage an Moodle melden – je Frage nur der erste Versuch pro Sitzung
     var gemeldet = {};
     window.FRAGEN.starten($('module'), {
+      videos: S.v, onVideo: function (k) { S.v = S.v || {}; S.v[k] = 1; speichern(); },
       geloest: S.f, onGeloest: function (id) { if (!S.f[id]) { punkteHinzu(10); abzeichenPruefen(); } S.f[id] = 1; speichern(); },
       onAntwort: function (id, richtig, ctrl) { if (gemeldet[id]) return; gemeldet[id] = 1; interaktion('seite_' + id, ctrl, richtig); }
     });

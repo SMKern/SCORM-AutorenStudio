@@ -38,6 +38,7 @@
     hUmfrage: 'Deine Meinung ist gefragt – hier gibt es kein Richtig oder Falsch.', hUmfrageMehr: 'Deine Meinung ist gefragt – mehrere Antworten sind möglich.',
     hFrei: 'Schreib deine Antwort in das Feld.', absenden: 'Absenden',
     danke: '<b>Danke!</b> Deine Antwort wurde gespeichert.', schonTeilgenommen: '✓ Du hast hier schon geantwortet. Danke!',
+    videoPflicht: '🔒 Pflichtvideo – bitte bis zum Ende ansehen, um weiterzumachen.', videoGesehen: '✓ Video angesehen.', videoGesperrt: 'Bitte zuerst das Video bis zum Ende ansehen – dann geht es weiter.',
     gespeichert: 'Antwort gespeichert.', platz: 'Platz',
     hFreitext: 'Schreib deine Antwort auf und vergleiche sie dann mit der Musterlösung.', musterZeigen: 'Musterlösung zeigen', muster: 'Musterlösung',
     selbstFrage: 'Stimmt deine Antwort mit der Musterlösung überein?', selbstJa: '✓ Ja, hatte ich richtig', selbstNein: '✗ Nein, noch nicht',
@@ -104,6 +105,7 @@
     '.fe-bild .fe-ziel .fe-ablage{min-height:0;justify-content:center}.fe-bild .fe-chip{font-size:12px;padding:3px 9px}.fe-zielnr{position:absolute;top:-10px;left:-10px;width:20px;height:20px;border-radius:50%;background:var(--fe-a);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}' +
     '.fe-lt{line-height:2.2;font-size:15px}.fe-luecke{font:inherit;font-size:15px;border:none;border-bottom:2px solid var(--fe-a);background:#f6f6f6;border-radius:6px 6px 0 0;padding:2px 6px;margin:0 3px;width:9em}' +
     '.fe-luecke.ok{border-color:#1d7a4a;background:#e3f3ea}.fe-luecke.nok{border-color:#b3261e;background:#fbe8e7}.fe-loes{font-size:12px;color:#1d7a4a;font-weight:700;margin-right:4px}' +
+    '.fe-video-info{font-size:13px;color:#666;margin:6px 0 10px}.fe-video-info.fe-video-ok{color:#2e7d32;font-weight:700}.fe-video-info.fe-erinnern{color:#b3261e;font-weight:700;animation:fe-blink 1s 2}' +
     '.lm-frage.fe-erinnern{animation:fe-blink 1s 2}@keyframes fe-blink{50%{box-shadow:0 0 0 4px var(--hauptfarbe,#2b5d8a)}}' +
     '.lm-frage.fe-aktiv>[data-reihe],.lm-frage.fe-aktiv>[data-zahl],.lm-frage.fe-aktiv>[data-klick],.lm-frage.fe-aktiv>[data-frei]{display:none!important}' +
     // Reihenfolge
@@ -241,6 +243,9 @@
     var feld = el('div', ''); ui.appendChild(feld);
     var knoepfe = el('div', 'fe-knoepfe'), pruefKnopf = el('button', 'fe-knopf', opt.knopfText || (umfrage ? T.absenden : T.pruefen));
     pruefKnopf.type = 'button'; knoepfe.appendChild(pruefKnopf); ui.appendChild(knoepfe);
+    // opt.offen (Abschlusstest „gesammelt abgeben“): kein eigener Knopf – das Programm wertet mit ctrl.pruefen() aus, die Antwort bleibt änderbar
+    ctrl.pruefen = function () { pruefKnopf.click(); };
+    if (opt.offen) knoepfe.style.display = 'none';   // nicht hidden: .fe-knoepfe hat display:flex
     var meldung = el('div', ''); ui.appendChild(meldung);
     var fb = kinderMit(f, 'data-fb')[0];
     var fbEl = kinderMit(f, 'data-ft')[0];
@@ -251,6 +256,10 @@
     function melden(art, html) { meldung.className = 'fe-meldung ' + art; meldung.innerHTML = html; }
     function leeren() { meldung.className = ''; meldung.innerHTML = ''; }
     function ergebnis(richtig, loesungHtml) {
+      if (opt.verdeckt && opt.offen) {     // gesammelt abgeben: Ergebnis merken, nichts sperren, nichts anzeigen
+        if (opt.onErgebnis) opt.onErgebnis(richtig, ctrl);
+        return;
+      }
       if (opt.verdeckt) {                  // Abschlusstest: nur speichern, nichts verraten
         ctrl.gesperrt = true; pruefKnopf.disabled = true; if (richtig) ctrl.geloest = true;
         melden('info', T.gespeichert);
@@ -1324,7 +1333,7 @@
       else beginn = (vorher ? vorher.beginn : 0) + verz;
       vorher = { t: t, art: q.anim, beginn: beginn, dauer: dauer }; akt.el.push(vorher);
     });
-    if (!gruppen.length) return;
+    if (!gruppen.length) { b.setAttribute('data-fo-lupe', '1'); return; }   // keine Animation → Bilder dürfen per Klick vergrößert werden (Lupe im Lernpaket, 3.58.1)
     var naechste = 0, knopf = null;
     var verstecken = function () { gruppen.forEach(function (g) { g.el.forEach(function (x) { x.t.style.animation = ''; x.t.classList.add('ia-fo-weg'); }); }); naechste = 0; };
     var spielen = function () {
@@ -1370,17 +1379,35 @@
         if ((r || r === null) && opt.onGeloest) opt.onGeloest(id);
       } });
     });
+    videosStarten(wurzel || document, opt);
     bausteineStarten(wurzel);
+  }
+  // Pflichtvideos (<video data-lm-pflicht="1">): Weiter erst, wenn bis zum Ende angesehen; Vorspulen über das Gesehene hinaus ist gesperrt.
+  // opt.videos = schon angesehene Videos { Kennung: 1 }, opt.onVideo(Kennung) = gerade zu Ende angesehen
+  function videoKennung(v) { return 'v' + h53('video|' + (v.getAttribute('src') || ''), 3); }
+  function videosStarten(wurzel, opt) {
+    alle(wurzel, 'video[data-lm-pflicht="1"]').forEach(function (v) {
+      if (v.feVideo) return;
+      v.feVideo = true;
+      var k = videoKennung(v), weit = 0, info = el('div', 'fe-video-info', T.videoPflicht);
+      v.feInfo = info; v.parentNode.insertBefore(info, v.nextSibling);
+      var fertig = function () { v.feGesehen = true; info.className = 'fe-video-info fe-video-ok'; info.textContent = T.videoGesehen; };
+      if (opt.videos && opt.videos[k]) fertig();
+      v.addEventListener('timeupdate', function () { if (!v.seeking && v.currentTime > weit && v.currentTime - weit < 3) weit = v.currentTime; });
+      v.addEventListener('seeking', function () { if (!v.feGesehen && v.currentTime > weit + 1) v.currentTime = weit; });
+      v.addEventListener('ended', function () { if (v.feGesehen) return; fertig(); if (opt.onVideo) { try { opt.onVideo(k); } catch (e) { } } });
+    });
   }
   // Gibt die erste noch offene Pflichtfrage im Bereich zurück (oder null)
   function offen(bereich) {
     if (!bereich) return null;
-    var l = alle(bereich, '[data-frage][data-pflicht="1"]');
-    for (var i = 0; i < l.length; i++) if (!(l[i].feCtrl && l[i].feCtrl.geloest)) return l[i];
+    var l = alle(bereich, '[data-frage][data-pflicht="1"], video[data-lm-pflicht="1"]');
+    for (var i = 0; i < l.length; i++) if (l[i].tagName === 'VIDEO' ? (l[i].feVideo && !l[i].feGesehen) : !(l[i].feCtrl && l[i].feCtrl.geloest)) return l[i];
     return null;
   }
   function erinnern(f) {
     try { f.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { }
+    if (f.tagName === 'VIDEO') { var i = f.feInfo; if (i) { i.textContent = T.videoGesperrt; i.classList.remove('fe-erinnern'); void i.offsetWidth; i.classList.add('fe-erinnern'); } return; }
     f.classList.remove('fe-erinnern'); void f.offsetWidth; f.classList.add('fe-erinnern');
     if (f.feCtrl) { var m = f.querySelector('.fe-ui > div:last-child'); if (m && !f.feCtrl.geloest) { m.className = 'fe-meldung info'; m.innerHTML = T.gesperrt; } }
   }
