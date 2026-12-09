@@ -262,7 +262,7 @@ body { margin: 0; background: var(--seite); color: var(--text); font-family: var
 /* Breite Tabellen rollen für sich, Bilder und Videos werden nie breiter als der Platz */
 .lm-tabelle { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .modul [data-lm="text"] img, .modul [data-lm="medium"] img { max-width: 100%; height: auto; }
-.modul [data-lm="text"] video, .modul [data-lm="medium"] video, .modul [data-lm="text"] iframe { max-width: 100%; }
+.modul [data-lm="text"] video, .modul [data-lm="medium"] video, .modul [data-lm="text"] iframe, .modul [data-lm="medium"] iframe { max-width: 100%; }
 .modul [data-lm="text"] pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; }
 .modul [data-lm="text"] { overflow-wrap: break-word; }
 
@@ -424,6 +424,7 @@ body { margin: 0; background: var(--seite); color: var(--text); font-family: var
 
 /* Bilder im Inhalt vergrößerbar machen (Lupe) – nur aktiv, wenn EINSTELLUNGEN.bildLupe nicht ausgeschaltet ist */
 .lupe-an [data-lm="text"] img, .lupe-an [data-lm="medium"] img { cursor: zoom-in; }
+.lupe-an [data-lm="text"] a[href] img { cursor: pointer; }
 /* Freie Folien: Lupe nur ohne Animation (sonst heißt Klick „nächste Animation“), Hintergrundbild nie */
 .lupe-an [data-lm-ia="folie"] img { cursor: inherit; }
 .lupe-an [data-lm-ia="folie"][data-fo-lupe] [data-ia-teil] img { cursor: zoom-in; }
@@ -2081,6 +2082,7 @@ var TEXTE = {
     wurzel.addEventListener('click', function (ev) {
       var bild = ev.target;
       if (!bild || bild.tagName !== 'IMG' || bild.closest('[data-frage]')) return;
+      if (bild.closest('a[href]')) return;   // Bild als Link: der Klick öffnet den Link, keine Lupe
       // Freie Folie: nur Bilder ohne Animation auf der Folie (sonst Klick = nächste Animation), nie das Hintergrundbild
       var folie = bild.closest('[data-lm-ia="folie"]');
       if (folie && (!folie.hasAttribute('data-fo-lupe') || !bild.closest('[data-ia-teil]'))) return;

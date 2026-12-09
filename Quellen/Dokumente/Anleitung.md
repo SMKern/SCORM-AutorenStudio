@@ -4,7 +4,7 @@
 
 Das SCORM-AutorenStudio ist **ein Programm für alles**:
 
-1. **Kurse anlegen und bearbeiten:** Module, Seiten, Schritte, Texte, Bilder, Videos, Tonaufnahmen und Dateien zum Herunterladen. Programmieren musst du dafür nicht.
+1. **Kurse anlegen und bearbeiten:** Module, Seiten, Schritte, Texte, Bilder, Videos (auch von YouTube), Tonaufnahmen, Dateien zum Herunterladen und Links mit eigenem Text (auch auf Bildern). Bilder und Videos ziehst du an der Ecke größer oder kleiner, große Videos verkleinert das Studio selbst. Programmieren musst du dafür nicht.
 2. **Fragen in Kursseiten:** Single-Choice, Multiple-Choice, Wahr/Falsch, Drag & Drop (auch auf einem Bild), Reihenfolge, Lückentext, Zahl, Klick ins Bild, Umfrage, Antwort-Pool, Freitext, Lückentext mit Auswahl, Richtige herausziehen, Wort aus Buchstaben, Objekt ins Bild ziehen, Bereiche im Bild wählen und Bereiche der Reihe nach. Auf Wunsch als **Pflichtfrage**: Dann geht es erst weiter, wenn die Antwort richtig ist.
 3. **Übungen nach dem Leitner-Prinzip:** Fragenpools mit denselben Fragearten (ohne Umfrage).
 4. **Layout wählen und wechseln:** Wie die Seiten aussehen, steht in einer **Layout-Datei**. Neue Layouts lädst du einfach hinein.
@@ -271,7 +271,17 @@ Für Inhalte aus einem SCORM-Paket, das mit einem **anderen Programm** erstellt 
 
 - Übernommen werden Texte, Bilder, Ton und Videos. Das Aussehen kommt neu aus dem Layout.
 - Nicht übernommen werden Aussehen, Navigation und eingebaute Interaktionen oder Spiele. Bei stark interaktiven Paketen (z. B. Articulate, Captivate) bleibt oft wenig übrig. Dann besser von Hand neu aufbauen.
-- Lernpakete aus diesem Studio öffnest du nicht so, sondern über ihren Ordner oder die `.kurs.zip` (Kapitel 3).
+- Lernpakete aus diesem Studio öffnest du am besten über ihren Ordner oder die `.kurs.zip` (Kapitel 3).
+
+### Eigenes Lernpaket zurückholen
+
+Gibt es nur noch das fertige Lernpaket (die SCORM-ZIP) und keinen Kursordner bzw. keine `.kurs.zip` mehr, geht es ebenfalls über **📦 SCORM-Paket übernehmen**. Das Studio erkennt seine eigenen Pakete („Lernpaket aus dem SCORM-AutorenStudio erkannt“) und holt sie **vollständig** zurück: alle Module, Seiten und Schritte im Original-Aussehen, Bilder, Videos, Einstellungen und den Abschlusstest.
+
+- **Wohin?** *Neuer Kurs* (empfohlen, alles wie im Original) oder an den geöffneten Kurs anhängen.
+- **Fragen:** Im Lernpaket stehen die richtigen Antworten absichtlich nur verschlüsselt, damit Lernende sie nicht nachlesen können. Das Studio ermittelt sie wieder und prüft jede Frage nach. Am Ende zeigt ein Fenster, bei welchen Fragen das nicht sicher gelungen ist: Diese bitte im Fragen-Editor prüfen. Bei Lückentexten kommt je Lücke nur die erste Schreibweise zurück.
+- **Mit Bearbeitungsschlüssel 🔑:** Enthält das Paket einen Schlüssel (Kapitel 15), fragt das Fenster nach dem Passwort. Mit dem richtigen Passwort kommt alles genau zurück, auch alle Lösungen. Ohne Passwort (Feld leer lassen) ermittelt das Studio die Lösungen wie oben beschrieben.
+- Die **Lernpaket-ID** bleibt gleich. Ein neu erstelltes Lernpaket kann das alte in Moodle ersetzen, und der Lernstand bleibt erhalten.
+- **Tipp:** Zum Lernpaket immer auch die bearbeitbare Fassung aufheben. Das Studio bietet das nach jedem Lernpaket von selbst an (Kapitel 15). Damit fehlt nichts.
 
 ---
 
@@ -288,6 +298,7 @@ Für Inhalte aus einem SCORM-Paket, das mit einem **anderen Programm** erstellt 
 - eine **Überschrift**
 - **▲ ▼** zum Verschieben, **⧉** zum Duplizieren und **Löschen**
 - optional **ein Bild oder Video** zum Schritt. Bei einem Bild gibt es darunter das Feld **Bildbeschreibung**, bei einem eigenen Video die Knöpfe **💬 Untertitel** (Kapitel 11) und **🔒 Pflicht** (Pflichtvideo, Kapitel 9).
+- oder ein **YouTube-Video** zum Schritt: Knopf **▶ YouTube**, dann die Adresse des Videos einfügen (`youtube.com/watch?v=…`, `youtu.be/…` oder ein Short). Das Video steht dann an der Stelle des Bildes, im Format 16:9. Zum Ändern noch einmal **▶ YouTube** (oder auf den Rand der Fläche) klicken, zum Entfernen **ohne**. Wie beim YouTube-Video im Text gilt: Im Studio zeigt YouTube das Video eventuell nicht an, im Lernpaket in Moodle schon. Untertitel und Pflichtvideo gibt es bei YouTube nicht.
 - **👁** zeigt die Seite bei diesem Schritt, **📋** kopiert den Schritt: Auf einer anderen Seite fügst du ihn unten mit **📋 Kopierten Schritt einfügen** ein (Fragen werden dabei unabhängig kopiert).
 - den **Text** mit Werkzeugleiste
 
@@ -319,7 +330,7 @@ Knöpfe, Zähler und *Weiter/Zurück* passt das Studio automatisch an.
 | **🎙 Aufnehmen** | selbst aufnehmen, ohne weiteres Programm: **Ton** (Mikrofon), **Bildschirm** oder **📷 Webcam**. Die Aufnahme bleibt auf dem Computer und landet als Datei in `medien/audio` bzw. `medien/videos`. |
 | **💬 Untertitel** | Untertitel für ein Video im Text (Kapitel 11) |
 | **📎 Datei** | Datei zum Herunterladen, z. B. ein PDF-Merkblatt |
-| **🔗 Link** | Text markieren → Knopf → Adresse |
+| **🔗 Link** | Fenster mit **angezeigtem Text** (z. B. „Klick hier“) und **Adresse**. Markierter Text wird als angezeigter Text vorgeschlagen. **Doppelklick auf einen Link** ändert oder entfernt ihn. **Bild als Link:** Bild anklicken → **🔗 Link** in der kleinen Leiste am Bild (oder oben) – im Lernpaket öffnet ein Klick auf das Bild die Adresse. Erlaubt sind `https://…`, E-Mail und Telefon; aus `www.…` wird automatisch `https://www.…`. |
 | **❓ Frage** | Frage einfügen (Kapitel 9) |
 | **🧩 Baustein** | interaktiven Baustein einfügen (siehe unten) |
 | **🎨 Freie Folie** | Folie einfügen, auf der du Texte, Bilder und farbige Kästen frei anordnest – wie in PowerPoint (siehe [Freie Folie](#freie-folie)) |
@@ -430,6 +441,7 @@ Mit der **🎨 Freien Folie** gestaltest du eine Seite **wie in PowerPoint**: Te
 | **Aussehen** | rechts: Füllfarbe mit Deckkraft, Rahmenfarbe und -stärke, Eckenrundung, Schatten, Ausrichtung des Textes (waagrecht und senkrecht), Innenabstand, „Text am Rand umbrechen“. Farben aus dem Layout stehen vorne in der Farbauswahl, danach vier ruhige Grautöne. |
 | **Mehrere Elemente** | Rahmen aufziehen oder Umschalt+Klick. Dann gemeinsam verschieben, ausrichten (⇤ ↔ ⇥ ⤒ ↕ ⤓), gleichmäßig verteilen (⇹ ⇳), gleich groß machen (⬌ ⬍) oder einfärben. Ein einzelnes Element richtet sich an der Folie aus. |
 | **Ebenen** | ⬆ ⬇ eine Ebene nach vorne/hinten, ⏫ ⏬ ganz nach vorne/hinten – oder rechts unten in der Liste **Elemente** mit ▲ ▼. |
+| **🔗 Links** | **Im Text:** beim Schreiben ein Wort markieren (oder nur die Schreibmarke setzen) und rechts bei „Text“ auf **🔗** klicken – angezeigter Text und Adresse wie im normalen Text. **Ganzes Bild oder ganzer Kasten:** Element wählen und rechts unter **🔗 Link** die Adresse eintragen; ein Klick darauf öffnet sie dann im Lernpaket (neues Fenster). Hat ein Kasten einen Link, gelten Links in seinem Text nicht. Beim Bearbeiten öffnen sich Links nie, in der **▶ Vorschau** schon. |
 | **Tastatur** | Strg+Z / Strg+Y rückgängig/wiederholen · Strg+C / Strg+V kopieren/einfügen (auch in eine andere Folie) · Strg+D duplizieren · Entf löschen · Strg+A alles wählen · Enter oder F2 = Text schreiben |
 | **Folie** | wenn nichts gewählt ist: Format (16:9, 4:3, 16:10), Hintergrundfarbe, Hintergrundbild |
 | **⏱ Zeitleiste** (nur SCORM-AutorenStudio) | oben „⏱ Zeitleiste“, dann **Zeitleiste für diese Folie verwenden**. Jedes Element bekommt **Beginn** und **Dauer** in Sekunden (oder „bis Folienende“); die Folie zeigt zu jedem Zeitpunkt genau die Elemente, deren Zeitspanne ihn enthält. Unten: Zeitskala mit Zoom und Abspielkopf (auf die Skala klicken = diesen Moment auf der Folie zeigen), eine Zeile je Element (vorne liegt oben). **Balken ziehen** = früher/später, **Rand ziehen** = Beginn oder Ende, **⋮⋮ ziehen** = Ebene ändern, Umschalt+Klick = mehrere (dann „gleicher Beginn“, „gleiche Dauer“). Einrasten am Abspielkopf, an anderen Balken und im 0,1-s-Raster. 👁 und 🔒 blenden nur beim Bearbeiten aus bzw. sperren das Element. Rechtsklick: bis Folienende, am Abspielkopf beginnen/enden, Pausenpunkt, sperren, duplizieren, löschen. Leertaste = abspielen. **🔊 Ton wählen** legt eine Tonspur mit Wellenform darunter; die Foliendauer lässt sich an die Tonlänge anpassen. Rechts beim Element: Ein- und Ausblend-Effekt mit eigener Dauer und **Pausenpunkt** – die Uhr hält nach dem Einblenden an, bis die Lernenden auf dieses Element klicken (oder Enter drücken). Im Lernpaket steht unter der Folie eine Abspielleiste (▶/❚❚, Zeitregler); man kann zurückspringen, aber nicht über einen offenen Pausenpunkt hinaus. Auf einer Folie mit Zeitleiste gelten die Klick-Animationen nicht. Das SCORM-AutorenStudio Lite spielt solche Folien ab, bearbeitet die Zeiten aber nicht. |
@@ -556,13 +568,14 @@ Ins Lernpaket kommen nur die Dateien, die wirklich verwendet werden.
 
 HTML-, SVG-, Skript- und Programmdateien sowie ZIP-Archive nimmt das Studio nicht an.
 
-**Keine Bilder oder Videos von Internet-Adressen:** Alles muss im Kursordner liegen. Einzige Ausnahme sind YouTube-Videos über **▶ YouTube**.
+**Keine Bilder oder Videos von Internet-Adressen:** Alles muss im Kursordner liegen. Einzige Ausnahme sind YouTube-Videos über **▶ YouTube** (im Text oder als Medium zum Schritt).
 
 **Bild wählen** (bzw. Video, Audio, Datei) öffnet eine Galerie:
 - Eine vorhandene Datei anklicken.
 - Eine neue Datei hineinziehen oder **vom Computer wählen**. Das Studio kopiert sie **sofort** mit einem sicheren Namen in den Ordner (`Übung Nr 2.JPG` → `uebung-nr-2.jpg`).
 - **😊 Bildkarte aus Emoji** (nur bei Bildern): Emoji aussuchen, auf Wunsch einen Text dazuschreiben, Hintergrundfarbe (auch **durchsichtig**, z. B. für ein Ziehobjekt) und Format wählen. Rechts siehst du sofort die fertige Karte. **✓ Bildkarte speichern und verwenden** legt sie als PNG unter `medien/bilder` ab. So lassen sich z. B. Teilbilder für „Bereiche im Bild wählen“ in einer Minute bauen.
-- **Große Bilder werden automatisch verkleinert**, standardmäßig auf 1600 Pixel an der längsten Seite. Das spart viel Platz im Lernpaket. Den Wert stellst du unter **🖼 Medien** oder in den Studio-Einstellungen ein (0 = nie verkleinern).
+- **Große Bilder werden automatisch verkleinert**, standardmäßig auf 1600 Pixel an der längsten Seite. Das spart viel Platz im Lernpaket. Den Wert stellst du unter **🖼 Medien** oder in den Studio-Einstellungen ein (0 = nie verkleinern). Fotos, die unnötig groß gespeichert sind, speichert das Studio dabei sparsamer; ein großes PNG-Foto ohne durchsichtige Stellen wird zum JPEG.
+- **Große Videos verkleinert das Studio auf Wunsch selbst** – ohne Zusatzprogramm und ohne Internet (Chrome oder Edge). Beim Hochladen eines großen Videos fragt es nach und nennt die zu erwartende Größe. Ergebnis ist ein MP4-Video in 720p (einstellbar: 480p, 1080p oder nie). Bei MP4- und MOV-Videos (auch vom Handy) dauert das etwa halb so lange, wie das Video läuft; andere Formate (z. B. WebM) spielt das Studio dafür einmal ganz ab – dann das Studio bitte im Vordergrund lassen. Schon vorhandene Videos verkleinerst du unter **🖼 Medien → Videos**. Beim Übernehmen aus SCORM-Paketen oder PowerPoint fragt das Studio nicht nach, sondern übernimmt die Videos unverändert.
 
 Bilder bitte immer über die Knöpfe einfügen, nicht per `Strg + V`. Nur dann landen sie im Ordner.
 
@@ -574,7 +587,11 @@ Bilder bitte immer über die Knöpfe einfügen, nicht per `Strg + V`. Nur dann l
 
 **Bilder vergrößern (Lupe):** Im Lernpaket öffnet ein Klick auf ein Bild im Text oder ein Schritt-Bild eine große Ansicht. Klick daneben oder **Esc** schließt sie. Das lässt sich in den Lernpaket-Einstellungen abschalten (Kapitel 16). Für Bilder in Fragen gilt es nicht, damit diese bedienbar bleiben.
 
-**Videos halten an**, sobald die Lernenden zu einem anderen Schritt, einer anderen Seite, zur Übersicht oder zum Test wechseln.
+**Größe von Bildern und Videos im Text:** Bild oder Video **anklicken** – ein Rahmen mit vier Ecken erscheint. **An einer Ecke ziehen** macht es stufenlos größer oder kleiner; unten im Rahmen steht die Größe in %. Die Größe gilt in Prozent der Textbreite (bzw. der Spalte) und passt sich deshalb auch auf dem Handy an. **↔ 100 %** = so breit wie der Text, **↺** = zurück zur Standardgröße des Layouts. Mit eigener Größe zeigt das Lernpaket das Bild in seinen echten Proportionen (ohne grauen Rand). Für das Bild oder Video **zum Schritt** (neben dem Text) bestimmt weiterhin das Layout die Größe.
+
+**Videos halten an**, sobald die Lernenden zu einem anderen Schritt, einer anderen Seite, zur Übersicht oder zum Test wechseln. YouTube-Videos lassen sich von außen nicht anhalten; sie stehen danach wieder am Anfang.
+
+**YouTube-Video neben dem Text:** Beim Schritt der Knopf **▶ YouTube** (Kapitel 7) – das Video steht dann an der Stelle des Bildes zum Schritt.
 
 **Empfehlungen:**
 - Bilder etwa 840 × 630 Pixel, Kopfbilder etwa 1600 × 600.
@@ -710,11 +727,12 @@ Links auf **🎨 Layout** klicken. Für jedes Layout gibt es diese Knöpfe:
 1. Oben in der Kopfleiste (oder links im Seitenmenü) auf **📦 Lernpaket erstellen** klicken. Das Studio prüft:
    - beim Kurs: Module, Seiten, Fragen und Medien
    - bei der Übung: wie viele Fragen vollständig sind
-   - Größe des Pakets und fehlende Dateien
+   - Größe des Pakets und fehlende Dateien; ab 5 MB nennt es die **größten Dateien** (meist Videos – verkleinern unter **🖼 Medien → Videos**, Kapitel 17)
    Tipp: Vorher **🩺 Prüfung & Statistik** öffnen (Kapitel 17).
 2. Beim Kurs die **Art wählen**: ein Paket für den ganzen Kurs (empfohlen) oder eins pro Modul.
 3. Optional **👁 ansehen**, dann **📦 Lernpaket erstellen und speichern** → Speicherort wählen.
-4. In Moodle:
+4. Danach fragt das Studio, ob es die **bearbeitbare Fassung** (`.kurs.zip` bzw. `.uebung.zip`) gleich daneben speichern soll. Das steuert das Kästchen *Danach auch die bearbeitbare Fassung … daneben speichern*; es ist von Anfang an gesetzt. Bitte so lassen: Mit dieser Datei kannst du den Kurs später jederzeit weiterbearbeiten, auch wenn der Kursordner fehlt.
+5. In Moodle:
    - **neu:** *Aktivität anlegen → Lernpaket (SCORM)* → ZIP hochladen
    - **Änderung:** SCORM-Aktivität → *Einstellungen* → *Paketdatei* ersetzen. **Der Fortschritt bleibt erhalten.**
    - **Offline (Moodle-App):** „Paketdownloads schützen“ ausschalten
@@ -734,6 +752,14 @@ Links auf **🎨 Layout** klicken. Für jedes Layout gibt es diese Knöpfe:
 - Nach dem Blättern springt die Ansicht an den Anfang der Seite, auch in der Moodle-App.
 
 Ältere Pakete bekommen das erst, wenn du sie neu erstellst und in Moodle ersetzt.
+
+**🔑 Bearbeitungsschlüssel (freiwillig):** Beim Kurs (ein Paket für den ganzen Kurs) gibt es das Kästchen *🔑 Bearbeitungsschlüssel ins Lernpaket legen*. Setzt du es und gibst zweimal ein Passwort ein (mindestens 8 Zeichen), steckt das Studio die bearbeitbare Fassung **verschlüsselt** mit ins Lernpaket.
+
+- Wer das Passwort kennt, holt beim **📦 SCORM-Paket übernehmen** alles genau so zurück, wie es war, auch alle Lösungen der Fragen (Kapitel 6).
+- Ohne Passwort kann niemand die Datei öffnen, auch nicht die Lernenden in Moodle.
+- **Passwort gut aufheben!** Ist es weg, kann es niemand wiederherstellen. Dann holt das Studio das Paket wie ohne Schlüssel zurück.
+- Der Schlüssel enthält keine Bilder und Videos (die stecken ohnehin im Paket). Medien, die im Kurs nirgends benutzt werden, fehlen danach.
+- Ein Ersatz für die bearbeitbare Fassung ist der Schlüssel nicht, eher eine zusätzliche Sicherung.
 
 ---
 
@@ -841,6 +867,8 @@ Alle Dateien im Kursordner nach Art (Bilder, Videos, Audio, Dateien), mit Größ
 - **⇄ ersetzen:** neue Datei unter demselben Namen ablegen. Alle Stellen im Kurs zeigen sofort die neue Fassung, z. B. ein aktualisiertes Foto.
 - **🗑** (nur bei unbenutzten Dateien) bzw. **Alle unbenutzten in den Papierkorb:** räumt auf. Die Dateien landen in `medien/.papierkorb` und lassen sich unten mit **zurückholen** wiederherstellen.
 - **Vorhandene große Bilder jetzt verkleinern:** verkleinert alle Bilder über der eingestellten Pixelzahl.
+- **Videos:** oben die Zielgröße wählen (720p empfohlen, 1080p, 480p oder „nie“). **Vorhandene große Videos jetzt verkleinern** prüft alle MP4-Videos, nennt die Ersparnis und rechnet sie nach Rückfrage kleiner. Der Dateiname bleibt gleich, alle Stellen im Kurs zeigen danach die kleinere Datei; das Original liegt im Papierkorb.
+- Beim **Lernpaket erstellen** nennt das Studio die größten Dateien im Paket.
 - Ein Klick auf den Dateinamen zeigt die Datei groß an.
 
 ### 🔎 Suchen & Ersetzen
@@ -888,7 +916,7 @@ Regel: erst im einen Programm speichern, dann im anderen weitermachen.
 - **Andere Browser (z. B. Firefox):** Ordner auf die Startseite ziehen. Zum Sichern oben auf **⬇ Als Datei sichern** klicken.
 - **Mehrere Personen:** Immer nur eine Person gleichzeitig am selben Ordner arbeiten lassen.
 - **Sicherungen** ersetzen keine echte Datensicherung (z. B. Netzlaufwerk). Den Kursordner regelmäßig zusätzlich kopieren.
-- **Sicherheit:** Das Studio lädt nichts aus dem Internet und sendet keine Daten. Einzige Ausnahme sind YouTube-Videos, die du selbst einbettest: Beim Abspielen verbindet sich der Browser mit YouTube. Fremde Dateien (Importe, Layouts, Lernpakete) werden entschärft. Ob die Programmdateien unverändert sind, zeigen die Prüfsummen in `Quellen\PRUEFSUMMEN.txt`. Alle Details stehen unter **? Hilfe → [Sicherheit](Sicherheit.md)**.
+- **Sicherheit:** Das Studio lädt nichts aus dem Internet und sendet keine Daten. Einzige Ausnahme sind YouTube-Videos, die du selbst einbettest (im Text oder als Medium zum Schritt): Beim Abspielen verbindet sich der Browser mit YouTube. Fremde Dateien (Importe, Layouts, Lernpakete) werden entschärft. Ob die Programmdateien unverändert sind, zeigen die Prüfsummen in `Quellen\PRUEFSUMMEN.txt`. Alle Details stehen unter **? Hilfe → [Sicherheit](Sicherheit.md)**.
 
 ---
 
@@ -897,6 +925,7 @@ Regel: erst im einen Programm speichern, dann im anderen weitermachen.
 | Problem | Lösung |
 |---|---|
 | **„Öffnen“ geht nicht** | Chrome oder Edge verwenden |
+| **ZIP-Datei „ließ sich nicht (mehr) lesen“** (auch: „An operation that depends on state cached …“) | Meist hat der Virenschutz die Datei nach dem Auswählen kurz geöffnet. Die Datei noch einmal wählen. Hilft das nicht, sie vorher in einen normalen Ordner (z. B. Dokumente) kopieren und von dort wählen. Seit 3.63.0 liest das Studio Dateien bis 1 GB sofort ganz ein, dann tritt das kaum noch auf. |
 | **„weder ein Kurs noch eine Übung“** | den richtigen Ordner wählen (den mit `seiten` bzw. `uebung.json`) |
 | **Browser fragt jedes Mal nach Erlaubnis** | Das ist normal und dient der Sicherheit. |
 | **Vorschau zeigt keine Bilder** | Studio neu laden (F5) |
@@ -911,7 +940,13 @@ Regel: erst im einen Programm speichern, dann im anderen weitermachen.
 | **Programmdatei weg oder kaputt** | Die Programmdatei noch einmal von dort holen, wo du sie bekommen hast, oder aus einer eigenen Sicherungskopie. Sie funktioniert für sich allein. |
 | **Kurs an jemand anderen geben** | ⚙ Kurs → **⬇ Kurs als eine Datei sichern**. Die andere Person: Startseite → **📦 Aus Datei laden**. |
 | **Kopie eines Kurses als Ausgangspunkt** | **📁 Speichern unter …** → leeren Ordner wählen. Soll die Kopie in Moodle eine eigene Aktivität werden, das Häkchen **Als eigenes, neues Lernpaket führen** setzen (Kapitel 12). |
-| **Lernpaket zu groß** | **🖼 Medien** → *große Bilder verkleinern*, unbenutzte Dateien aufräumen |
+| **Lernpaket zu groß** | **🖼 Medien** → *große Bilder verkleinern* bzw. bei **Videos** *Vorhandene große Videos jetzt verkleinern*, unbenutzte Dateien aufräumen. Welche Dateien am meisten ausmachen, zeigt **📦 Lernpaket erstellen**. Sehr lange Videos lieber auf YouTube stellen und mit **▶ YouTube** einbinden. |
+| **Video verkleinern dauert lange** | MP4/MOV-Videos brauchen etwa halb so lange, wie das Video läuft; andere Formate (z. B. WebM) so lange, wie das Video läuft. Das Studio dabei im Vordergrund lassen (nicht minimieren). **Abbrechen** lässt das Video unverändert. |
+| **Link soll „Klick hier“ heißen statt der Adresse** | Text markieren → **🔗 Link**: oben steht der angezeigte Text, darunter die Adresse. Einen vorhandenen Link per **Doppelklick** ändern (Kapitel 8). |
+| **Klick auf ein Bild soll eine Internetseite öffnen** | Bild anklicken → **🔗 Link** in der kleinen Leiste am Bild. In der Freien Folie: Bild wählen, rechts unter **🔗 Link** die Adresse. |
+| **Bild oder Video zu groß oder zu klein** | Im Text anklicken und an einer Ecke ziehen (Kapitel 11). Beim Bild oder Video **zum Schritt** bestimmt das Layout die Größe. |
+| **YouTube-Video neben dem Text zeigen** | Beim Schritt **▶ YouTube** und die Adresse einfügen (Kapitel 7). |
+| **YouTube-Video erscheint im Studio nicht** | Je nach Start des Studios lässt YouTube die Anzeige dort nicht zu. Im Lernpaket in Moodle läuft es. |
 | **Übung: Frage fehlt im Lernpaket** | Die Frage ist unvollständig (⚠ in der Liste). |
 | **Layout-Datei wird nicht aufgenommen** | Die Prüfung zeigt, welche Regel fehlt (✘). Die Datei danach berichtigen (Regeln: `Quellen\Layouts\LAYOUT-FORMAT.md`). |
 | **Fortschritt nach Update verloren** | Wurde die Kurs-ID bzw. Test-ID/Schlüssel geändert? Den alten Wert wieder eintragen und das Paket neu ersetzen. |
