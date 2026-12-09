@@ -1,0 +1,59 @@
+# ════════════════════════════════════════════════════════════════════════════
+#  Release veröffentlichen
+#
+#  Macht aus jeder neuen Version automatisch ein offizielles GitHub-Release mit
+#  den Programmdateien als einzelne Downloads (so zählt GitHub jeden Download).
+#  Die eigentliche Arbeit steht lesbar in .github/scripts/release.sh.
+#
+#  Wann läuft das?
+#   - Ein neuer Versions-Tag wird hochgeladen (z. B. v3.68.0) – der Normalfall,
+#     github_hochladen.ps1 erledigt das.
+#   - Bei jedem Hochladen auf main: fehlt das Release der NEUESTEN Version
+#     (z. B. weil ein Lauf abgebrochen ist), wird es nachgeholt.
+#   - Von Hand: Actions → „Release veröffentlichen“ → Run workflow.
+#     Nur so lässt sich auch eine ältere Version veröffentlichen.
+#
+#  Doppelte Releases gibt es nicht: Ist das Release schon da, passiert nichts.
+# ════════════════════════════════════════════════════════════════════════════
+name: Release veröffentlichen
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Versions-Tag, z. B. v3.67.1 – leer lassen für die neueste Version'
+        required: false
+        type: string
+
+# Nur das Nötigste: Releases anlegen dürfen (contents: write), sonst nichts.
+permissions:
+  contents: write
+
+# Nie zwei Läufe gleichzeitig – sonst könnten zwei Releases derselben Version entstehen.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release erstellen
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Projekt mit allen Versions-Tags holen
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Version prüfen und Release veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          AUSLOESER: ${{ github.event_name == 'workflow_dispatch' && 'manuell' || (github.ref_type == 'tag' && 'tag' || 'branch') }}
+          EINGABE: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || (github.ref_type == 'tag' && github.ref_name || '') }}
+        run: bash .github/scripts/release.sh

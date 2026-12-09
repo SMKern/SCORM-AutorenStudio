@@ -1,0 +1,27 @@
+title: "[Frage] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Anwendungshilfe:** Stell hier deine Frage zur Bedienung. Wer hilft, kann eine Antwort als Lösung markieren lassen – so finden andere sie später schneller.
+        Bitte keine vertraulichen oder personenbezogenen Inhalte einfügen. Für Fehler im Programm gibt es [Fehler melden](https://github.com/SMKern/SCORM-AutorenStudio/issues/new?template=fehlerbericht.yml).
+  - type: textarea
+    id: frage
+    attributes:
+      label: Deine Frage
+      placeholder: Wie kann ich …?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version (freiwillig)
+      placeholder: z. B. 3.67.1
+  - type: dropdown
+    id: ausgabe
+    attributes:
+      label: Ausgabe (freiwillig)
+      options:
+        - SCORM-AutorenStudio (vollständig)
+        - SCORM-AutorenStudio-Lite
+        - Fertiges Lernpaket / Moodle

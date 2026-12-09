@@ -1,0 +1,12 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Allgemeine Fragen:** alles rund um das SCORM-AutorenStudio, das in keine andere Kategorie passt – z. B. Lizenz, Einsatz in einer Einrichtung, SCORM und Lernplattformen.
+        Konkrete Fragen zur Bedienung passen am besten in die Kategorie **Q&A** (Anwendungshilfe). Bitte keine vertraulichen oder personenbezogenen Inhalte einfügen.
+  - type: textarea
+    id: text
+    attributes:
+      label: Worum geht es?
+    validations:
+      required: true

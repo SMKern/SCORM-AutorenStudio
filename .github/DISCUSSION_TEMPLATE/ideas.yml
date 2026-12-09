@@ -1,0 +1,19 @@
+title: "[Idee] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Verbesserungsvorschläge:** Was sollte das SCORM-AutorenStudio besser oder zusätzlich können? Andere können zustimmen und ergänzen.
+        Ausgereifte Wünsche werden später als [Funktionswunsch](https://github.com/SMKern/SCORM-AutorenStudio/issues/new?template=funktionswunsch.yml) übernommen.
+  - type: textarea
+    id: idee
+    attributes:
+      label: Deine Idee
+      placeholder: Es wäre hilfreich, wenn …, weil …
+    validations:
+      required: true
+  - type: textarea
+    id: beispiel
+    attributes:
+      label: Beispiel aus der Praxis (freiwillig)
+      description: Wofür würdest du es einsetzen? Skizzen oder Bildschirmfotos sind willkommen.

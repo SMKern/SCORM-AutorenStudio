@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: ❓ Frage zur Bedienung
+    url: https://github.com/SMKern/SCORM-AutorenStudio/discussions/categories/q-a
+    about: Wie geht …? Fragen zur Anwendung bitte in den Diskussionen stellen – dort helfen auch andere.
+  - name: 💬 Erfahrungen austauschen
+    url: https://github.com/SMKern/SCORM-AutorenStudio/discussions
+    about: Zeig, was du mit dem Studio gebaut hast, oder tausch dich mit anderen aus.
+  - name: 🔒 Sicherheitslücke melden
+    url: https://github.com/SMKern/SCORM-AutorenStudio/security/policy
+    about: Bitte Sicherheitslücken nicht öffentlich melden – hier steht, wie es vertraulich geht.
+  - name: 🌐 Projektseite auf AI VERISONDA
+    url: https://aiverisonda.com/2026/11/17/scorm-autorenstudio/
+    about: Vorstellung des Projekts auf der Website des Entwicklers.

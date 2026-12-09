@@ -1,8 +1,24 @@
 # SCORM-AutorenStudio
 
+[![Neueste Version](https://img.shields.io/github/v/release/SMKern/SCORM-AutorenStudio?label=Version&color=4f46e5)](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest)
+[![Lizenz: EUPL 1.2](https://img.shields.io/badge/Lizenz-EUPL%201.2-4f46e5)](LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/SMKern/SCORM-AutorenStudio/total?label=Downloads&color=7c3aed)](https://github.com/SMKern/SCORM-AutorenStudio/releases)
+[![README in English](https://img.shields.io/badge/README-English-555555)](README.en.md)
+
 **Kurse und Übungen für Moodle erstellen – ohne Programmieren, ohne Installation und ohne Internetverbindung** (Ausnahme: eingebettete YouTube-Videos, siehe [Datenschutz](#datenschutz)).
 
+[![⬇ Herunterladen: SCORM-AutorenStudio](https://img.shields.io/badge/%E2%AC%87%20Herunterladen-SCORM--AutorenStudio-4f46e5?style=for-the-badge)](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio.html)
+&nbsp;
+[![⬇ Herunterladen: Lite-Ausgabe](https://img.shields.io/badge/%E2%AC%87%20Herunterladen-Lite--Ausgabe-7c3aed?style=for-the-badge)](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio-Lite.html)
+
+Aktuelle Version: **3.67.1** · kostenlos · eine einzige HTML-Datei (rund 4,5 MB)<br>
+Direkt-Links: [SCORM-AutorenStudio.html](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio.html) · [SCORM-AutorenStudio-Lite.html](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio-Lite.html) · [alles als ZIP](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio-komplett.zip) · [alle Versionen, Anleitung und Prüfsummen](https://github.com/SMKern/SCORM-AutorenStudio/releases)
+
 Das SCORM-AutorenStudio ist ein Autorenwerkzeug in einer einzigen HTML-Datei. Ein Doppelklick genügt: Es läuft im Browser (Google Chrome oder Microsoft Edge) direkt von deinem Rechner und erzeugt Lernpakete im Format SCORM 1.2, die du in Moodle hochlädst.
+
+## Für wen?
+
+Für alle, die eigene E-Learning-Kurse bauen wollen, ohne zu programmieren und ohne Abonnement: **Lehrkräfte, Ausbilderinnen und Ausbilder, Bildungseinrichtungen, Behörden und Unternehmen.** Das Programm ist kostenlos – auch für den dienstlichen und gewerblichen Einsatz – und arbeitet ohne Cloud: Deine Inhalte bleiben auf deinem Rechner.
 
 ## Vorstellung in 48 Sekunden
 
@@ -12,21 +28,19 @@ Das SCORM-AutorenStudio ist ein Autorenwerkzeug in einer einzigen HTML-Datei. Ei
 
 ![Startseite des SCORM-AutorenStudios](Bilder/studio.png)
 
-> **In English:** SCORM-AutorenStudio is a free, open-source authoring tool for e-learning courses. It is a single HTML file that runs offline in Chrome or Edge and builds SCORM 1.2 packages for Moodle. The user interface and the manual are in German.
+## Loslegen in drei Schritten
 
-Aktuelle Version: **3.67.1**
+1. **Herunterladen:** oben auf **⬇ Herunterladen: SCORM-AutorenStudio** klicken und die Datei speichern, zum Beispiel im Ordner *Dokumente*.
+2. **Öffnen:** `SCORM-AutorenStudio.html` doppelklicken. Die Datei öffnet sich in Chrome oder Edge. Startet ein anderer Browser: Rechtsklick auf die Datei → *Öffnen mit* → Chrome oder Edge.
+3. **Anleitung:** Sie steht im Programm – oben rechts **? Hilfe** oder Taste F1.
 
-## Loslegen
+Es wird nichts installiert. Die eine Datei enthält alles – auch die Layouts, die Anleitung und alles, was ein Lernpaket braucht. Ein Konto oder eine Anmeldung gibt es nicht.
 
-1. Das Projekt herunterladen: auf dieser Seite oben den grünen Knopf **Code** anklicken, dann **Download ZIP**. Die ZIP-Datei entpacken.
-2. `SCORM-AutorenStudio.html` doppelklicken. Die Datei öffnet sich in Chrome oder Edge.
-3. Die Anleitung steht im Programm: oben rechts **? Hilfe** oder Taste F1.
-
-Es wird nichts installiert. Die eine Datei enthält alles – auch die Layouts, die Anleitung und alles, was ein Lernpaket braucht.
+**Lieber alles auf einmal?** Das [Komplettpaket als ZIP](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio-komplett.zip) enthält beide Programme, die Anleitung, die Lizenz und die lesbaren Quellen.
 
 ### Nur einen Vortrag als Lernpaket verpacken?
 
-Dafür gibt es die vereinfachte Ausgabe `SCORM-AutorenStudio-Lite.html` mit drei Schritten: Seiten (Text und Bild, auch aus PowerPoint oder PDF) → Abschlusstest (freiwillig) → für Moodle speichern. Ein Lernpaket aus der Lite-Ausgabe lässt sich später im großen Studio weiterbearbeiten.
+Dafür gibt es die vereinfachte Ausgabe `SCORM-AutorenStudio-Lite.html` ([herunterladen](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio-Lite.html)) mit drei Schritten: Seiten (Text und Bild, auch aus PowerPoint oder PDF) → Abschlusstest (freiwillig) → für Moodle speichern. Ein Lernpaket aus der Lite-Ausgabe lässt sich später im großen Studio weiterbearbeiten.
 
 ![Startseite der Lite-Ausgabe](Bilder/lite.png)
 
@@ -44,9 +58,12 @@ Dafür gibt es die vereinfachte Ausgabe `SCORM-AutorenStudio-Lite.html` mit drei
 - **Werkzeuge:** Prüfung, Medien, Suchen & Ersetzen, Druckansicht, Sicherungen
 - **Lernpakete** (SCORM 1.2) für Moodle – am Computer mit festem Rahmen (nur der Inhalt rollt), auch für Handy und Tablet
 
-## Was du brauchst
+## Systemvoraussetzungen
 
-- einen Rechner mit **Google Chrome** oder **Microsoft Edge** in aktueller Fassung
+- ein Rechner mit **Windows, macOS oder Linux**
+- **Google Chrome** oder **Microsoft Edge** in aktueller Fassung – andere Browser werden nicht unterstützt
+- **keine** Installation, **keine** Administratorrechte, **kein** Konto, **keine** Internetverbindung
+- etwa 5 MB Speicherplatz für das Programm, dazu Platz für deine Kurse
 - für die fertigen Lernpakete: **Moodle**. Dafür sind die Lernpakete gemacht; andere Lernplattformen mit SCORM 1.2 wurden nicht erprobt.
 
 ## Datenschutz
@@ -55,7 +72,25 @@ Das Programm läuft nur auf deinem Rechner. Es lädt nichts aus dem Internet nac
 
 **Einzige Ausnahme: YouTube.** Bettest du über den Knopf **▶ YouTube** ein Video ein, verbindet sich der Browser beim Abspielen mit YouTube (Google) – im Studio und im fertigen Lernpaket. Das Studio nutzt dafür die datensparsame Adresse `youtube-nocookie.com`. Ohne YouTube-Video entsteht keine Verbindung ins Internet.
 
+**Beim Herunterladen:** Die Dateien liegen bei GitHub; dort gelten die Datenschutzbestimmungen von GitHub. Der Entwickler sieht nur zusammengefasste Zahlen, die GitHub für jedes Projekt bereitstellt – etwa wie oft eine Datei heruntergeladen oder die Projektseite aufgerufen wurde. Namen, IP-Adressen oder Daten aus dem Programm sieht er nicht.
+
 Mehr dazu im Programm unter **? Hilfe → Sicherheit**.
+
+## Fragen, Ideen und Fehler
+
+| Anliegen | Wohin? |
+|---|---|
+| ❓ Frage zur Bedienung | [Diskussionen – Q&A](https://github.com/SMKern/SCORM-AutorenStudio/discussions/categories/q-a) |
+| 💡 Idee oder Verbesserungsvorschlag | [Diskussionen – Ideas](https://github.com/SMKern/SCORM-AutorenStudio/discussions/categories/ideas) oder [Funktion wünschen](https://github.com/SMKern/SCORM-AutorenStudio/issues/new?template=funktionswunsch.yml) |
+| 🐞 Fehler gefunden | [Fehler melden](https://github.com/SMKern/SCORM-AutorenStudio/issues/new?template=fehlerbericht.yml) |
+| 💬 Erfahrungen austauschen | [Diskussionen](https://github.com/SMKern/SCORM-AutorenStudio/discussions) |
+| 🔒 Sicherheitslücke | vertraulich melden, siehe [Sicherheit](https://github.com/SMKern/SCORM-AutorenStudio/security/policy) |
+
+**Über neue Versionen informiert werden:** oben auf dieser Seite **Watch** → **Custom** → **Releases** wählen (GitHub-Konto nötig).
+
+## Echtheit prüfen
+
+Jedes [Release](https://github.com/SMKern/SCORM-AutorenStudio/releases) enthält die Datei `SHA256SUMS.txt` mit den Prüfsummen aller Dateien. Unter Windows prüfst du eine Datei in der PowerShell mit `Get-FileHash .\SCORM-AutorenStudio.html -Algorithm SHA256` und vergleichst das Ergebnis mit der Zeile in `SHA256SUMS.txt`.
 
 ## Freie Software (Open Source)
 
@@ -74,7 +109,11 @@ Der Lizenztext liegt in zwei amtlichen, gleichwertigen Sprachfassungen bei: [`LI
 
 ## Mitmachen
 
-Fehler gefunden oder eine Idee? Gern als *Issue* melden. Änderungsvorschläge (*Pull Requests*) sind willkommen. Dieses Projekt wird bei jeder neuen Version als Ganzes aus dem Entwicklungsstand des Urhebers erzeugt; übernommene Vorschläge erscheinen deshalb mit der nächsten Version. Beiträge stehen unter derselben Lizenz.
+Fehler gefunden oder eine Idee? Gern als *Issue* melden oder in den *Diskussionen* besprechen (Links oben). Änderungsvorschläge (*Pull Requests*) sind willkommen. Dieses Projekt wird bei jeder neuen Version als Ganzes aus dem Entwicklungsstand des Urhebers erzeugt; übernommene Vorschläge erscheinen deshalb mit der nächsten Version. Beiträge stehen unter derselben Lizenz.
+
+## Über das Projekt
+
+Entwickelt von Sven-Michael Kern. Projektvorstellung und weitere Informationen auf **[AI VERISONDA](https://aiverisonda.com/2026/11/17/scorm-autorenstudio/)**.
 
 ## Hinweis zur Entstehung (künstliche Intelligenz)
 

@@ -1,0 +1,48 @@
+name: 💡 Funktion wünschen
+description: Eine Idee, was das SCORM-AutorenStudio zusätzlich können sollte.
+title: "[Wunsch] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für deine Idee! Erste Ideen lassen sich auch gut in den [Diskussionen unter „Ideas“](https://github.com/SMKern/SCORM-AutorenStudio/discussions/categories/ideas) besprechen.
+        Bitte keine vertraulichen oder personenbezogenen Inhalte einfügen – dieser Eintrag ist öffentlich.
+  - type: textarea
+    id: anliegen
+    attributes:
+      label: Worum geht es?
+      description: Welche Aufgabe möchtest du mit dem Studio lösen, und was fehlt dir dabei?
+      placeholder: Ich möchte … – im Moment geht das nicht, weil …
+    validations:
+      required: true
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Wie könnte es aussehen?
+      description: Beschreibe deine Vorstellung. Skizzen oder Bildschirmfotos sind willkommen.
+  - type: dropdown
+    id: ausgabe
+    attributes:
+      label: Für welche Ausgabe?
+      multiple: true
+      options:
+        - SCORM-AutorenStudio (vollständig)
+        - SCORM-AutorenStudio-Lite
+        - Fertiges Lernpaket (was die Lernenden sehen)
+  - type: dropdown
+    id: einsatz
+    attributes:
+      label: In welchem Umfeld setzt du das Studio ein? (freiwillig)
+      options:
+        - Schule
+        - Hochschule
+        - Aus- und Fortbildung
+        - Behörde / öffentliche Verwaltung
+        - Unternehmen
+        - privat
+        - anderes
+  - type: textarea
+    id: sonst
+    attributes:
+      label: Sonst noch etwas?

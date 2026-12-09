@@ -1,0 +1,25 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Erfahrungsaustausch:** Wie setzt du das SCORM-AutorenStudio ein? Was hat gut funktioniert, was weniger? Tipps, Abläufe und gelungene Beispiele helfen allen.
+        Bitte nur Inhalte teilen, die du veröffentlichen darfst – keine vertraulichen oder personenbezogenen Daten.
+  - type: dropdown
+    id: umfeld
+    attributes:
+      label: Umfeld (freiwillig)
+      options:
+        - Schule
+        - Hochschule
+        - Aus- und Fortbildung
+        - Behörde / öffentliche Verwaltung
+        - Unternehmen
+        - privat
+        - anderes
+  - type: textarea
+    id: bericht
+    attributes:
+      label: Deine Erfahrung
+      placeholder: Wir nutzen das Studio für …
+    validations:
+      required: true

@@ -1,0 +1,78 @@
+name: 🐞 Fehler melden
+description: Etwas funktioniert nicht wie erwartet – im Studio, in der Lite-Ausgabe oder im fertigen Lernpaket.
+title: "[Fehler] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke, dass du einen Fehler meldest! Je genauer die Beschreibung, desto schneller lässt er sich beheben.
+        **Bitte keine vertraulichen oder personenbezogenen Inhalte einfügen** (z. B. echte Kursinhalte, Namen, interne Dokumente) – dieser Bericht ist öffentlich.
+        Fragen zur Bedienung passen besser in die [Diskussionen](https://github.com/SMKern/SCORM-AutorenStudio/discussions).
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Das Programm zeigt sie als „v3.…“ an – ein Klick darauf öffnet „Version und Hinweise“.
+      placeholder: z. B. 3.67.1
+    validations:
+      required: true
+  - type: dropdown
+    id: ausgabe
+    attributes:
+      label: Welche Ausgabe?
+      options:
+        - SCORM-AutorenStudio (vollständig)
+        - SCORM-AutorenStudio-Lite
+        - Fertiges Lernpaket in Moodle
+        - Fertiges Lernpaket in einer anderen Lernplattform
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Google Chrome
+        - Microsoft Edge
+        - anderer Browser (bitte unten nennen)
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Betriebssystem und Browser-Version
+      placeholder: z. B. Windows 11, Edge 131
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert?
+      description: Was hast du gesehen? Gab es eine Fehlermeldung (gern wörtlich)?
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: So lässt sich der Fehler nachstellen
+      placeholder: |
+        1. Studio öffnen
+        2. Auf … klicken
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: Was hättest du erwartet?
+  - type: textarea
+    id: anhang
+    attributes:
+      label: Bildschirmfoto oder Beispiel (freiwillig)
+      description: Bild hineinziehen. Ein kleines Beispiel-Lernpaket ohne vertrauliche Inhalte hilft oft sehr.
+  - type: checkboxes
+    id: datenschutz
+    attributes:
+      label: Datenschutz
+      options:
+        - label: Ich habe keine vertraulichen oder personenbezogenen Daten eingefügt.
+          required: true
