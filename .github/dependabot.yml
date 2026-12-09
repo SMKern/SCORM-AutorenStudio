@@ -1,0 +1,12 @@
+# Dependabot hält die in den Abläufen (.github/workflows) genutzten GitHub-Actions aktuell.
+# Das Programm selbst hat keine fremden Pakete zum Aktualisieren.
+# Vorschläge kommen als Pull Request; sie ändern nur Dateien unter .github/.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "Projektpflege"
+    labels: []
