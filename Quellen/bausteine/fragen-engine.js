@@ -247,10 +247,12 @@
     ctrl.pruefen = function () { pruefKnopf.click(); };
     if (opt.offen) knoepfe.style.display = 'none';   // nicht hidden: .fe-knoepfe hat display:flex
     var meldung = el('div', ''); ui.appendChild(meldung);
-    var fb = kinderMit(f, 'data-fb')[0];
+    // Rückmeldungen: data-fb = immer (nach dem Antworten), data-fbr = nur bei richtig, data-fbf = nur bei falsch (seit 3.69.0)
+    var fb = kinderMit(f, 'data-fb')[0], fbR = kinderMit(f, 'data-fbr')[0], fbF = kinderMit(f, 'data-fbf')[0];
     var fbEl = kinderMit(f, 'data-ft')[0];
     if (fbEl && fbEl.nextSibling) f.insertBefore(ui, fbEl.nextSibling); else f.appendChild(ui);
-    if (fb) fb.hidden = true;
+    [fb, fbR, fbF].forEach(function (x) { if (x) x.hidden = true; });
+    function zusatz() { var s = ''; for (var i = 0; i < arguments.length; i++) if (arguments[i]) s += '<div class="fe-rueck" style="margin-top:6px">' + arguments[i].innerHTML + '</div>'; return s; }
     var loesung = function () { return entschleiern(f.getAttribute('data-loes') || '', h53('loes|' + id, 9)); };
 
     function melden(art, html) { meldung.className = 'fe-meldung ' + art; meldung.innerHTML = html; }
@@ -268,7 +270,7 @@
       }
       if (richtig === null) {              // Umfrage: gilt als beantwortet
         ctrl.geloest = true; ctrl.gesperrt = true; pruefKnopf.disabled = true;
-        if (!opt.ohneMeldung) melden('ok', T.danke + (fb ? '<div style="margin-top:6px">' + fb.innerHTML + '</div>' : ''));
+        if (!opt.ohneMeldung) melden('ok', T.danke + zusatz(fb));
         if (opt.onErgebnis) opt.onErgebnis(null, ctrl);
         return;
       }
@@ -279,12 +281,13 @@
       }
       if (richtig) {
         ctrl.geloest = true; ctrl.gesperrt = true; pruefKnopf.disabled = true;
-        melden('ok', T.richtig + (fb ? '<div style="margin-top:6px">' + fb.innerHTML + '</div>' : ''));
+        melden('ok', T.richtig + zusatz(fbR, fb));
       } else if (opt.einmal) {
         ctrl.gesperrt = true; pruefKnopf.disabled = true;
-        melden('nok', T.falsch + (loesungHtml ? ' ' + loesungHtml : '') + (fb ? '<div style="margin-top:6px">' + fb.innerHTML + '</div>' : ''));
+        melden('nok', T.falsch + (loesungHtml ? ' ' + loesungHtml : '') + zusatz(fbF, fb));
       } else {
-        melden('nok', T.falschNochmal);
+        // noch ein Versuch: nur der Hinweis für falsche Antworten (die allgemeine Rückmeldung könnte die Lösung verraten)
+        melden('nok', T.falschNochmal + zusatz(fbF));
       }
       if (opt.onErgebnis) opt.onErgebnis(richtig, ctrl);
     }
@@ -979,7 +982,7 @@
     // Galerie
     '.ia-gal{position:relative;text-align:center}.ia-aktiv[data-lm-ia=galerie] figure{margin:0}.ia-aktiv[data-lm-ia=galerie] img{max-width:100%;max-height:420px;border-radius:10px}.ia-gal-leiste{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:13px;color:#666}' +
     // Vorher/Nachher
-    '.ia-vgl{position:relative;display:inline-block;max-width:100%;line-height:0;user-select:none}.ia-vgl img{display:block;max-width:100%;height:auto;border-radius:10px}.ia-vgl .ia-oben{position:absolute;inset:0;overflow:hidden}.ia-vgl .ia-oben img{width:100%;height:100%;object-fit:cover}.ia-vgl .ia-linie{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.5);pointer-events:none}.ia-vgl .ia-marke{position:absolute;top:8px;font:700 12px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:999px;line-height:1.3}.ia-vgl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}' +
+    '.ia-vgl{position:relative;display:block;width:100%;margin:0 auto;line-height:0;user-select:none;border-radius:10px;overflow:hidden}.ia-vgl>img{display:block;width:100%;height:auto}.ia-vgl .ia-oben{position:absolute;inset:0;overflow:hidden;background:#f4f4f4}.ia-vgl .ia-oben img{display:block;width:100%;height:100%;object-fit:contain}.ia-vgl .ia-linie{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.5);pointer-events:none}.ia-vgl .ia-marke{position:absolute;top:8px;font:700 12px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:999px;line-height:1.3}.ia-vgl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}' +
     '.ia-aktiv[data-lm-ia=vergleich]>figure{display:none}' +
     // Glossar
     '.ia-gl-suche{font:inherit;font-size:14px;width:100%;max-width:340px;padding:8px 12px;border:2px solid #ddd;border-radius:999px;margin-bottom:10px}[data-lm-ia=glossar] dt{font-weight:700;color:var(--ia-a);margin-top:10px}[data-lm-ia=glossar] dd{margin:2px 0 0 0;padding-left:12px;border-left:3px solid #e3e3e3}.ia-gl-leer{color:#888;font-size:14px}' +
@@ -1140,11 +1143,17 @@
       var vor = b.querySelector('[data-ia-vorher] img'), nach = b.querySelector('[data-ia-nachher] img'); if (!vor || !nach) return;
       var tv = b.querySelector('[data-ia-vorher] figcaption'), tn = b.querySelector('[data-ia-nachher] figcaption');
       var box = el('div', 'ia-vgl'), unten = nach.cloneNode(), oben = el('div', 'ia-oben'), linie = el('div', 'ia-linie'), regler = document.createElement('input');
-      oben.appendChild(vor.cloneNode()); regler.type = 'range'; regler.min = 0; regler.max = 100; regler.value = 50; regler.setAttribute('aria-label', 'Vorher/Nachher verschieben');
+      // Eigene Stilangaben der Bilder (height:auto aus dem Studio) weg, sonst greift das Einpassen nicht (3.68.0)
+      unten.removeAttribute('style'); var vorKopie = vor.cloneNode(); vorKopie.removeAttribute('style');
+      oben.appendChild(vorKopie); regler.type = 'range'; regler.min = 0; regler.max = 100; regler.value = 50; regler.setAttribute('aria-label', 'Vorher/Nachher verschieben');
       var mv = el('span', 'ia-marke', tv ? tv.textContent : 'Vorher'), mn = el('span', 'ia-marke', tn ? tn.textContent : 'Nachher'); mv.style.left = '8px'; mn.style.right = '8px';
       [unten, oben, linie, mv, mn, regler].forEach(function (x) { box.appendChild(x); });
       function setzen() { var p = regler.value + '%'; oben.style.clipPath = 'inset(0 ' + (100 - regler.value) + '% 0 0)'; linie.style.left = p; }
       regler.addEventListener('input', setzen); setzen();
+      // Beide Bilder im selben Rahmen (3.68.0): Das Nachher-Bild gibt das Format vor und füllt die Breite; das Vorher-Bild
+      // wird darin eingepasst – auch bei anderer Auflösung oder anderem Format, nichts wird abgeschnitten. Höchstens 75 % der Fensterhöhe.
+      var mass = function () { var w = unten.naturalWidth, h = unten.naturalHeight; if (w && h) box.style.maxWidth = 'calc(75vh * ' + (w / h).toFixed(4) + ')'; };
+      unten.addEventListener('load', mass); if (unten.complete) mass();
       b.appendChild(el('p', 'ia-hinweis', 'Schieberegler im Bild nach links oder rechts ziehen.')); b.appendChild(box);
     },
     glossar: function (b) {

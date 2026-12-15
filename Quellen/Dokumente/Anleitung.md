@@ -315,8 +315,11 @@ Knöpfe, Zähler und *Weiter/Zurück* passt das Studio automatisch an.
 | Knopf | Wirkung |
 |---|---|
 | **F / K / U** | fett / kursiv / unterstrichen (`Strg + B / I / U`) |
+| **Schriftart** | Schrift für den markierten Text, z. B. Calibri, Georgia oder Courier New (dieselben wie in der Freien Folie). **Standard** = wieder die Schrift des Layouts. |
+| **A− / Größe / A+** | Schriftgröße in pt: A− und A+ gehen eine Stufe kleiner bzw. größer, die Auswahl dazwischen setzt eine bestimmte Größe. **Standard** = wieder die Größe des Layouts. |
+| **A** (Textfarbe) | öffnet die Farben: oben die Farben des Layouts, dazu die PowerPoint-Farben, **Standard (wie im Layout)** und eine eigene Farbe. |
 | **Überschrift** / **Absatz** | Zwischenüberschrift bzw. wieder normaler Text |
-| **⇤ ↔ ⇥ ☰** | Absatz oder Überschrift links, mittig, rechts oder im Blocksatz ausrichten, auch mehrere auf einmal. Bilder, Videos, Kästen und Tabellen richtest du als Ganzes über ihren Griff aus (siehe [Elemente anordnen](#elemente-anordnen)). |
+| **⇤ ↔ ⇥ ☰** | Absatz oder Überschrift links, mittig, rechts oder im Blocksatz ausrichten, auch mehrere auf einmal. Steht der Cursor in der Überschrift eines Aufklappbereichs, richtet sich der ganze Bereich aus. Bilder, Videos, Kästen und Tabellen richtest du als Ganzes über ihren Griff aus (siehe [Elemente anordnen](#elemente-anordnen)). |
 | **✓ Liste** / **1. Liste** | Aufzählung / nummerierte Liste |
 | **▭ Infokasten** / **❗ Merke** | Kasten mit Rahmen / hervorgehobener Hinweis |
 | **⚠ Warnung** | roter Warnhinweis, z. B. für Gefahren |
@@ -331,14 +334,30 @@ Knöpfe, Zähler und *Weiter/Zurück* passt das Studio automatisch an.
 | **💬 Untertitel** | Untertitel für ein Video im Text (Kapitel 11) |
 | **📎 Datei** | Datei zum Herunterladen, z. B. ein PDF-Merkblatt |
 | **🔗 Link** | Fenster mit **angezeigtem Text** (z. B. „Klick hier“) und **Adresse**. Markierter Text wird als angezeigter Text vorgeschlagen. **Doppelklick auf einen Link** ändert oder entfernt ihn. **Bild als Link:** Bild anklicken → **🔗 Link** in der kleinen Leiste am Bild (oder oben) – im Lernpaket öffnet ein Klick auf das Bild die Adresse. Erlaubt sind `https://…`, E-Mail und Telefon; aus `www.…` wird automatisch `https://www.…`. |
-| **❓ Frage** | Frage einfügen (Kapitel 9) |
+| **❓ Frage** | neue Frage erstellen oder Fragen aus der **📚 Fragensammlung** einfügen (Kapitel 9) |
 | **🧩 Baustein** | interaktiven Baustein einfügen (siehe unten) |
 | **🎨 Freie Folie** | Folie einfügen, auf der du Texte, Bilder und farbige Kästen frei anordnest – wie in PowerPoint (siehe [Freie Folie](#freie-folie)) |
-| **⌫ Format** | Formatierung entfernen |
+| **⧉ Kopieren** / **📋 Einfügen** | markierten Inhalt kopieren und in einem anderen Schritt einfügen – auch auf einer anderen Seite (siehe unten: **Kopieren und Einfügen**) |
+| **⌫ Format** | Formatierung entfernen, auch Schriftart, Schriftgröße und Textfarbe |
 | **↶ ↷** | rückgängig / wiederholen |
 
+- **Schriftart, Größe und Farbe** gelten für den **markierten Text**. Ohne Markierung gelten sie für den ganzen Absatz, in dem die Schreibmarke steht. Sparsam einsetzen: Das Layout sorgt schon für ein einheitliches Aussehen.
 - **Rechtschreibung:** Fehler sind rot unterstrichen. Rechtsklick → Vorschlag wählen.
 - **Text aus Word einfügen:** einfach `Strg + V`. Fremde Schriften und Farben fallen dabei weg.
+
+### Kopieren und Einfügen
+
+Wie in PowerPoint kopierst du Inhalte von einem Schritt in einen anderen, auch auf eine andere Seite:
+
+1. Im Text markieren, was du kopieren möchtest – gern auch mit Bildern, Kästen, Tabellen, Fragen oder Bausteinen.
+2. **Strg + C** (oder **⧉ Kopieren**). Zum Verschieben **Strg + X** (Ausschneiden).
+3. Im Ziel-Schritt an die gewünschte Stelle klicken.
+4. **Strg + V** (oder **📋 Einfügen**).
+
+- **Ganze Elemente** wie eine Frage, einen Baustein, ein Bild oder eine Tabelle kopierst du am einfachsten über ihren **Griff**: Maus auf das Element, im Griff **⧉** klicken, dann im Ziel **Strg + V** oder **📋 Einfügen**.
+- **Fragen** werden dabei als **unabhängige Kopie** angelegt: Änderst du die Kopie, bleibt das Original unverändert.
+- Ganze Schritte kopierst du weiterhin mit **📋** im Kopf des Schritts (Kapitel 7).
+- Inhalt aus anderen Programmen (Word, Webseiten) wird wie bisher auf einfache Formatierung gesäubert.
 - Im Editor legst du nur fest, *was* etwas ist (Überschrift, Liste, Warnung). *Wie* es aussieht, bestimmt das Layout.
 
 ### Elemente anordnen
@@ -352,6 +371,7 @@ Zeigt die Maus auf ein Element im Text – Absatz, Tabelle, Kasten, Bild, Frage,
 | **⇤ ↔ ⇥** | Bild, Video, Kasten, Aufklappbereich oder Tabelle als Ganzes links, mittig oder rechts stellen |
 | **⫼ Nebeneinander** | stellt das Element und das nächste **nebeneinander in Spalten**. Steht es schon in Spalten, kommt eine Spalte dazu (höchstens vier). |
 | **⊟** | Spalten auflösen: alles steht wieder untereinander |
+| **⧉** | Element kopieren – im Ziel-Schritt mit **Strg + V** oder **📋 Einfügen** einsetzen |
 | **🗑** | Element löschen |
 
 - In jeder Spalte kannst du schreiben und mit der Werkzeugleiste weitere Elemente einfügen. Im Editor sind Spalten gestrichelt umrandet.
@@ -382,11 +402,11 @@ Mit **🧩 Baustein** kommt Bewegung in die Seite. Eine Auswahl zeigt alle Arten
 | Baustein | Was die Lernenden tun | Gut für |
 |---|---|---|
 | 🗂 **Reiter** | zwischen Reitern wechseln | Themen nebeneinander, z. B. Erkennen · Handeln · Betreuen |
-| 🃏 **Klappkarten** | Karte antippen, Rückseite lesen | Begriffe lernen, sich selbst abfragen |
+| 🃏 **Klappkarten** | Karte antippen, Rückseite lesen (Vorder- und Rückseite können je ein Bild haben) | Begriffe lernen, sich selbst abfragen |
 | 📍 **Bild mit Info-Punkten** | Punkte im Bild antippen | Ausrüstung, Körperstellen, Fahrzeuge erklären |
 | 🪜 **Ablauf / Zeitstrahl** | Schritt für Schritt weiterklicken, oder alles als Zeitstrahl lesen | Abläufe, Rettungskette, Geschichte |
 | 🖼 **Bildergalerie** | Bilder durchblättern | Bildserien, Beispiele |
-| ↔️ **Vorher / Nachher** | Schieberegler ziehen | richtig/falsch, vorher/nachher (z. B. Verband) |
+| ↔️ **Vorher / Nachher** | Schieberegler ziehen (beide Bilder werden automatisch gleich groß eingepasst) | richtig/falsch, vorher/nachher (z. B. Verband) |
 | 📖 **Glossar** | Begriffe suchen | Fachbegriffe eines Moduls |
 | 🔀 **Fallszenario** | in einer Geschichte entscheiden, die Folgen erleben | Notfälle, Gespräche, Entscheidungen unter Druck |
 | 🖱 **Software-Simulation** | Schritt für Schritt auf Bildschirmfotos klicken | die Bedienung eines Programms zeigen, üben und prüfen |
@@ -459,12 +479,14 @@ Mit der **🎨 Freien Folie** gestaltest du eine Seite **wie in PowerPoint**: Te
 ## 9. Fragen auf Kursseiten
 
 1. Im Text eines Schritts an die gewünschte Stelle klicken.
-2. In der Werkzeugleiste auf **❓ Frage** klicken. Der **Fragen-Editor** öffnet sich.
+2. In der Werkzeugleiste auf **❓ Frage** klicken. Gibt es im Lernpaket schon Fragen, wählst du zuerst: **＋ Neue Frage erstellen** oder eine oder mehrere Fragen aus der **📚 Fragensammlung** ankreuzen und **einfügen** (siehe unten). Bei einer neuen Frage öffnet sich der **Fragen-Editor**.
 3. Oben die **Frageart** wählen (Kapitel 10), dann Frage und Antworten eintragen.
 4. Rechts in der **Vorschau** kannst du die Frage sofort selbst ausprobieren.
 5. Bei Bedarf **Pflichtfrage** anhaken. Dann können die Lernenden erst weiterblättern, wenn die Frage richtig beantwortet ist.
 6. **Übernehmen.** Im Text erscheint ein Platzhalter-Kasten mit **✎ Bearbeiten** und **🗑**.
 7. **💾 Speichern.**
+
+**Fragen aus der Sammlung einfügen:** Im Fenster von **❓ Frage** stehen alle Fragen des Lernpakets – von den Kursseiten, aus dem Abschlusstest und importierte. Mit dem Suchfeld und den Filtern (Fundort, Frageart) findest du die passende schnell. Ein Klick auf eine Zeile kreuzt sie an, **Umschalt + Klick** auf ein Kästchen wählt einen ganzen Bereich. Die gewählten Fragen kommen als **unabhängige Kopie** an die Schreibmarke. Wie du Fragen in die Sammlung bekommst, steht in Kapitel 17 unter **📚 Fragensammlung**.
 
 **Pflichtvideo:** Ein Video zum Schritt (Feld links neben dem Text, Knopf **Video**) lässt sich mit **🔒 Pflicht** markieren. Dann geht es erst weiter, wenn das Video bis zum Ende angesehen ist. Vorspulen über das schon Gesehene hinaus ist gesperrt. Unter dem Video steht ein Hinweis, nach dem Ansehen „✓ Video angesehen“. Moodle merkt sich das, beim nächsten Besuch ist die Seite frei. Das geht nur mit Videos aus dem eigenen Ordner, nicht mit Videos im Text und nicht mit YouTube.
 
@@ -545,6 +567,16 @@ Unter den Fragearten steht im Editor immer ein Satz, wofür die gewählte Art ge
 
 Jede Frage kann ein **Bild oder Video zur Frage** (Knöpfe **🖼 Bild wählen** und **🎬 Video wählen**) und eine **Rückmeldung** bekommen, z. B. eine Erklärung, die nach dem Antworten erscheint. Solange etwas fehlt, zeigt der Editor gelb an, was noch nicht fertig ist.
 
+**Rückmeldung getrennt für richtig und falsch:** Unter dem Feld „Rückmeldung nach dem Antworten“ klappst du **✔ ✘ Eigene Rückmeldung für richtige und für falsche Antworten** auf. Dort gibt es zwei weitere Felder:
+
+| Feld | Wann erscheint es? | Beispiel |
+|---|---|---|
+| **Rückmeldung nach dem Antworten** | immer, egal ob richtig oder falsch | „Der Notruf in Deutschland ist die 112.“ |
+| **✔ Nur bei richtiger Antwort** | nur, wenn die Antwort stimmt | „Genau – die 112 gilt in ganz Europa.“ |
+| **✘ Nur bei falscher Antwort** | nur bei einer falschen Antwort, auch schon als Tipp, wenn die Lernenden es noch einmal versuchen dürfen | „Tipp: Es ist dieselbe Nummer wie bei der Feuerwehr.“ |
+
+Alle drei Felder sind freiwillig. Du kannst sie einzeln oder zusammen nutzen. Bei einer **Umfrage** gibt es kein Richtig oder Falsch, deshalb fehlt der Bereich dort. Beim Moodle-XML-Import und -Export bleiben die getrennten Rückmeldungen erhalten. Bei Lückentext und Freitext kennt Moodle keine getrennte Rückmeldung, deshalb schreibt das Studio sie dort beschriftet in die allgemeine Rückmeldung.
+
 ---
 
 ## 11. Bilder, Videos, Ton und Dateien
@@ -571,7 +603,8 @@ HTML-, SVG-, Skript- und Programmdateien sowie ZIP-Archive nimmt das Studio nich
 **Keine Bilder oder Videos von Internet-Adressen:** Alles muss im Kursordner liegen. Einzige Ausnahme sind YouTube-Videos über **▶ YouTube** (im Text oder als Medium zum Schritt).
 
 **Bild wählen** (bzw. Video, Audio, Datei) öffnet eine Galerie:
-- Eine vorhandene Datei anklicken.
+- Oben steht bei Bildern **📐 die ideale Bildgröße für genau diesen Bereich**, z. B. 1200 × 900 Pixel (Querformat 4:3) beim Bild zum Schritt oder 1600 × 400 Pixel beim Kopfbild. Andere Größen gehen auch – sie werden dann eingepasst.
+- Eine vorhandene Datei anklicken. Lange Dateinamen sind abgekürzt; mit der Maus darüberfahren zeigt den ganzen Namen.
 - Eine neue Datei hineinziehen oder **vom Computer wählen**. Das Studio kopiert sie **sofort** mit einem sicheren Namen in den Ordner (`Übung Nr 2.JPG` → `uebung-nr-2.jpg`).
 - **😊 Bildkarte aus Emoji** (nur bei Bildern): Emoji aussuchen, auf Wunsch einen Text dazuschreiben, Hintergrundfarbe (auch **durchsichtig**, z. B. für ein Ziehobjekt) und Format wählen. Rechts siehst du sofort die fertige Karte. **✓ Bildkarte speichern und verwenden** legt sie als PNG unter `medien/bilder` ab. So lassen sich z. B. Teilbilder für „Bereiche im Bild wählen“ in einer Minute bauen.
 - **Große Bilder werden automatisch verkleinert**, standardmäßig auf 1600 Pixel an der längsten Seite. Das spart viel Platz im Lernpaket. Den Wert stellst du unter **🖼 Medien** oder in den Studio-Einstellungen ein (0 = nie verkleinern). Fotos, die unnötig groß gespeichert sind, speichert das Studio dabei sparsamer; ein großes PNG-Foto ohne durchsichtige Stellen wird zum JPEG.
@@ -588,6 +621,14 @@ Bilder bitte immer über die Knöpfe einfügen, nicht per `Strg + V`. Nur dann l
 **Bilder vergrößern (Lupe):** Im Lernpaket öffnet ein Klick auf ein Bild im Text oder ein Schritt-Bild eine große Ansicht. Klick daneben oder **Esc** schließt sie. Das lässt sich in den Lernpaket-Einstellungen abschalten (Kapitel 16). Für Bilder in Fragen gilt es nicht, damit diese bedienbar bleiben.
 
 **Größe von Bildern und Videos im Text:** Bild oder Video **anklicken** – ein Rahmen mit vier Ecken erscheint. **An einer Ecke ziehen** macht es stufenlos größer oder kleiner; unten im Rahmen steht die Größe in %. Die Größe gilt in Prozent der Textbreite (bzw. der Spalte) und passt sich deshalb auch auf dem Handy an. **↔ 100 %** = so breit wie der Text, **↺** = zurück zur Standardgröße des Layouts. Mit eigener Größe zeigt das Lernpaket das Bild in seinen echten Proportionen (ohne grauen Rand). Für das Bild oder Video **zum Schritt** (neben dem Text) bestimmt weiterhin das Layout die Größe.
+
+**Form des Bildes zum Schritt:** Unter dem Bild zum Schritt wählst du, wie es in sein Feld kommt:
+
+| Auswahl | Wirkung |
+|---|---|
+| **Ganzes Bild, eigene Form** | Das Bild erscheint vollständig in seinem eigenen Format, ohne Rand drumherum. Standard für neu eingefügte Bilder. |
+| **Feld ausfüllen (Ränder abschneiden)** | Das Bild füllt das Feld des Layouts ganz aus; was übersteht, wird am Rand abgeschnitten. |
+| **Einpassen mit Rand** | Das Bild passt ganz ins Feld des Layouts; freie Flächen bekommen einen hellen Rand. So sahen Bilder bis Version 3.67 aus, vorhandene Bilder bleiben so. |
 
 **Videos halten an**, sobald die Lernenden zu einem anderen Schritt, einer anderen Seite, zur Übersicht oder zum Test wechseln. YouTube-Videos lassen sich von außen nicht anhalten; sie stehen danach wieder am Anfang.
 
@@ -862,17 +903,27 @@ Die Liste darunter ist nach Wichtigkeit sortiert:
 
 Mit **öffnen →** springst du direkt an die Stelle.
 
+### 📚 Fragensammlung
+Nur bei Kursen. Alle Fragen des Lernpakets an einem Ort – ähnlich wie die Medien: Fragen von den Kursseiten, aus dem Abschlusstest und solche, die nur in der Sammlung liegen (z. B. importiert).
+- **＋ Neue Frage** legt eine Frage nur in der Sammlung an.
+- **📥 Importieren** übernimmt Fragen aus **Moodle-XML**, **GIFT** oder einem **Fragenkatalog als PDF** in die Sammlung. Von dort fügst du sie mit **❓ Frage** an jeder Stelle im Modul ein.
+- **Suchen und filtern:** nach Text, nach Fundort (*auf Kursseiten*, *im Abschlusstest*, *nur in der Sammlung*) und nach Frageart.
+- **✎** bearbeitet die Frage dort, wo sie steht – auf der Kursseite bzw. im Test ändert sie sich mit. **⧉** legt eine Kopie in der Sammlung an. **🗑** löscht Fragen, die nur in der Sammlung liegen.
+- **Ankreuzen** (Umschalt + Klick für einen Bereich), dann **🏁 Ausgewählte in den Abschlusstest** (als Kopie), **⬇ als Moodle-XML** oder **🗑 Ausgewählte löschen**. Fragen, die auf Seiten oder im Test stehen, löschst du dort.
+- Mit **steht in** und einem Klick auf den Ort springst du direkt zur Frage.
+
 ### 🖼 Medien
 Alle Dateien im Kursordner nach Art (Bilder, Videos, Audio, Dateien), mit Größe und **wo sie verwendet werden**.
 - **⇄ ersetzen:** neue Datei unter demselben Namen ablegen. Alle Stellen im Kurs zeigen sofort die neue Fassung, z. B. ein aktualisiertes Foto.
-- **🗑** (nur bei unbenutzten Dateien) bzw. **Alle unbenutzten in den Papierkorb:** räumt auf. Die Dateien landen in `medien/.papierkorb` und lassen sich unten mit **zurückholen** wiederherstellen.
+- **🗑** (nur bei unbenutzten Dateien) bzw. **Alle unbenutzten in den Papierkorb:** räumt auf. Die Dateien landen in `medien/.papierkorb` und lassen sich unten mit **zurückholen** (oder **Alle zurückholen**) wiederherstellen.
+- **Mehrere Dateien auf einmal löschen:** links die Kästchen ankreuzen (das Kästchen oben wählt alle, **Umschalt + Klick** einen ganzen Bereich) und **🗑 Ausgewählte in den Papierkorb** drücken. Wird eine der Dateien noch verwendet, warnt das Studio vorher; die Stellen zeigen die Datei erst wieder, wenn du sie zurückholst.
 - **Vorhandene große Bilder jetzt verkleinern:** verkleinert alle Bilder über der eingestellten Pixelzahl.
 - **Videos:** oben die Zielgröße wählen (720p empfohlen, 1080p, 480p oder „nie“). **Vorhandene große Videos jetzt verkleinern** prüft alle MP4-Videos, nennt die Ersparnis und rechnet sie nach Rückfrage kleiner. Der Dateiname bleibt gleich, alle Stellen im Kurs zeigen danach die kleinere Datei; das Original liegt im Papierkorb.
 - Beim **Lernpaket erstellen** nennt das Studio die größten Dateien im Paket.
 - Ein Klick auf den Dateinamen zeigt die Datei groß an.
 
 ### 🔎 Suchen & Ersetzen
-Durchsucht Kurstitel, Modultitel und -beschreibungen, Seitentitel, Einleitungen, Schritt-Überschriften, **alle Texte** und **alle Fragen** (Fragetext, Antworten, Begriffe, Lückentext, Rückmeldung).
+Durchsucht Kurstitel, Modultitel und -beschreibungen, Seitentitel, Einleitungen, Schritt-Überschriften, **alle Texte** und **alle Fragen** (Fragetext, Antworten, Begriffe, Lückentext, alle Rückmeldungen).
 - Optionen: *Groß-/Kleinschreibung beachten*, *nur ganze Wörter*
 - Jeder Treffer zeigt eine Textstelle mit Markierung, **ersetzen** (nur hier) und **öffnen →**.
 - **Alle ersetzen** ersetzt alles auf einmal. Danach **💾 Speichern**.
