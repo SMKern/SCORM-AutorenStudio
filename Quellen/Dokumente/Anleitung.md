@@ -977,6 +977,7 @@ Regel: erst im einen Programm speichern, dann im anderen weitermachen.
 |---|---|
 | **„Öffnen“ geht nicht** | Chrome oder Edge verwenden |
 | **ZIP-Datei „ließ sich nicht (mehr) lesen“** (auch: „An operation that depends on state cached …“) | Meist hat der Virenschutz die Datei nach dem Auswählen kurz geöffnet. Die Datei noch einmal wählen. Hilft das nicht, sie vorher in einen normalen Ordner (z. B. Dokumente) kopieren und von dort wählen. Seit 3.63.0 liest das Studio Dateien bis 1 GB sofort ganz ein, dann tritt das kaum noch auf. |
+| **„Die Datei … konnte nicht gelesen werden“** (beim Lernpaket, beim Sichern als eine Datei oder bei „Speichern unter …“, oft nur ohne Internet) | Meist liegt der Kursordner in **OneDrive** (oder einer anderen Cloud) und die genannte Datei ist dort *nur online verfügbar* (Wolken-Symbol im Explorer). Ohne Internet kann Windows sie nicht laden. Abhilfe: im Explorer **Rechtsklick auf den Kursordner → „Immer auf diesem Gerät beibehalten“**, einmal mit Internet warten, bis kein Wolken-Symbol mehr zu sehen ist. Danach geht alles auch ohne Internet. Steht dort „wurde nicht gefunden“, wurde die Datei verschoben oder gelöscht: unter **🖼 Medien** nachsehen. |
 | **„weder ein Kurs noch eine Übung“** | den richtigen Ordner wählen (den mit `seiten` bzw. `uebung.json`) |
 | **Browser fragt jedes Mal nach Erlaubnis** | Das ist normal und dient der Sicherheit. |
 | **Vorschau zeigt keine Bilder** | Studio neu laden (F5) |

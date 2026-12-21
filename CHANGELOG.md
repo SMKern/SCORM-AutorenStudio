@@ -4,6 +4,14 @@ Alle Versionen mit ihren Neuerungen, die neueste zuerst. Herunterladen: [Release
 
 *English: list of changes per version (in German), newest first.*
 
+## 3.70.2 – 21.12.2026
+
+**Sicherheitsprüfung Dezember 2026**: Das ganze Studio wurde erneut mit gezielten Angriffen geprüft (präparierte Kurse, Fragen, Layouts, Moodle-XML, ZIP-Dateien, Bearbeitungsschlüssel). Gefundene Lücken sind geschlossen: Texte werden so lange gesäubert, bis sich nichts mehr ändert (Schutz vor verschachtelten Tricks mit SVG und MathML). Bilder und Stilangaben, die über Umwege (Windows-Netzwerkpfade, umgedrehte Schrägstriche, CSS-Escapes, image-set oder @import) doch etwas aus dem Internet laden wollten, werden jetzt ebenfalls gesperrt. Die Layout-Prüfung erkennt auch verschleierte Schreibweisen (z. B. java&amp;#115;cript:). Für normale Kurse ändert sich nichts.
+
+## 3.70.1 – 21.12.2026
+
+Meldung aus der Community: **Verständliche Meldung, wenn eine Datei nicht gelesen werden kann**. Bricht „📦 Lernpaket erstellen“, „⬇ Als Datei sichern“ oder „📁 Speichern unter …“ ab, weil ein Bild, Video oder eine andere Datei nicht lesbar ist, nennt das Studio jetzt die Datei und die wahrscheinliche Ursache: Meist liegt der Ordner in OneDrive (oder einer anderen Cloud) und die Datei ist nur online verfügbar – ohne Internet kann Windows sie dann nicht laden. Die Meldung sagt auch, was hilft (im Explorer „Immer auf diesem Gerät beibehalten“). Vorher kam nur ein technischer Fehlertext. Neu auch in der Hilfe unter „Häufige Fragen und Probleme“.
+
 ## 3.70.0 – 15.12.2026
 
 Die letzten Wünsche aus der Praxis in einem Schritt. **📚 Fragensammlung** (unter „Werkzeuge“): alle Fragen des Lernpakets an einem Ort – von den Kursseiten, aus dem Abschlusstest und importierte (Moodle-XML, GIFT, PDF) – mit Suche, Filter nach Frageart und Fundort, Bearbeiten, Kopieren, Löschen, Übernahme in den Abschlusstest und Export als Moodle-XML. **❓ Frage** im Text bietet jetzt „Neue Frage erstellen“ oder die Auswahl aus der Sammlung; gewählte Fragen kommen als unabhängige Kopie an die Schreibmarke. **Kopieren und Einfügen wie in PowerPoint**: Strg+C / Strg+X / Strg+V (oder „⧉ Kopieren“ / „📋 Einfügen“ in der Werkzeugleiste) übernehmen Inhalte vollständig zwischen Schritten und Seiten – samt Bildern, Kästen, Tabellen, Fragen und Bausteinen; ganze Elemente kopiert der Griff über dem Element mit ⧉. Fragen werden dabei als unabhängige Kopie angelegt. **Textwerkzeuge wie in der Freien Folie**: Schriftart, Schriftgröße (A− / A+ oder Auswahl in pt) und Textfarbe für den markierten Text – ohne Markierung für den ganzen Absatz; „⌫ Format“ setzt alles zurück.

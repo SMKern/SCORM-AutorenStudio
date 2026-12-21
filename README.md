@@ -11,7 +11,7 @@
 &nbsp;
 [![⬇ Herunterladen: Lite-Ausgabe](https://img.shields.io/badge/%E2%AC%87%20Herunterladen-Lite--Ausgabe-7c3aed?style=for-the-badge)](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio-Lite.html)
 
-Aktuelle Version: **3.70.0** · kostenlos · eine einzige HTML-Datei (rund 4,5 MB)<br>
+Aktuelle Version: **3.70.2** · kostenlos · eine einzige HTML-Datei (rund 4,5 MB)<br>
 Direkt-Links: [SCORM-AutorenStudio.html](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio.html) · [SCORM-AutorenStudio-Lite.html](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio-Lite.html) · [alles als ZIP](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio-komplett.zip) · [alle Versionen, Anleitung und Prüfsummen](https://github.com/SMKern/SCORM-AutorenStudio/releases)
 
 Das SCORM-AutorenStudio ist ein Autorenwerkzeug in einer einzigen HTML-Datei. Ein Doppelklick genügt: Es läuft im Browser (Google Chrome oder Microsoft Edge) direkt von deinem Rechner und erzeugt Lernpakete im Format SCORM 1.2, die du in Moodle hochlädst.
