@@ -11,7 +11,7 @@
 &nbsp;
 [![⬇ Download: Lite edition](https://img.shields.io/badge/%E2%AC%87%20Download-Lite%20edition-7c3aed?style=for-the-badge)](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio-Lite.html)
 
-Current version: **3.70.2** · free of charge · a single HTML file (about 4.5 MB)<br>
+Current version: **3.70.3** · free of charge · a single HTML file (about 4.5 MB)<br>
 Direct links: [SCORM-AutorenStudio.html](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio.html) · [SCORM-AutorenStudio-Lite.html](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio-Lite.html) · [everything as ZIP](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio-komplett.zip) · [all versions, manual and checksums](https://github.com/SMKern/SCORM-AutorenStudio/releases)
 
 > **Please note:** the user interface and the manual are in **German**. The courses you create can be in any language.

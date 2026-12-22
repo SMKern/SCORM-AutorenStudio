@@ -107,7 +107,7 @@ Deine Kurse und Lernpakete legst du ab, wo du möchtest. Bewährt haben sich zwe
 2. Den **Ordner** wählen, z. B. `D:\Kurse\Erste-Hilfe`. Das Studio erkennt selbst, ob es ein Kurs (Ordner `seiten`) oder eine Übung (`uebung.json`) ist.
 3. Der Browser fragt, ob das Studio Dateien bearbeiten darf → **Dateien bearbeiten / Zulassen**.
 
-**Kurs aus einer Datei laden:** Hat dir jemand einen Kurs als eine Datei geschickt (`….kurs.zip` oder `….uebung.zip`), dann auf der Startseite **📦 Aus Datei laden** wählen. Danach einen **leeren Ordner** wählen, in den der Kurs ausgepackt wird.
+**Kurs aus einer Datei laden:** Hat dir jemand einen Kurs als eine Datei geschickt (`….kurs.zip` oder `….uebung.zip`), dann auf der Startseite **📦 Aus Datei laden** wählen. Danach einen **leeren Ordner** wählen, in den der Kurs ausgepackt wird. Ausgepackt werden nur Dateien, die zu einem Kurs gehören. Andere Dateien lässt das Studio weg und nennt sie in der Statuszeile.
 
 ---
 

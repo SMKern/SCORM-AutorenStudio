@@ -199,6 +199,7 @@ Das Studio liest gespeicherte Seiten wieder ein, und das Lernpaket blättert und
 - **Kein `<script>`** in der Seite. Moodle und das Lernpaket entfernen Skripte aus den Seiten.
 - Das Umschalten der Schritte steht daher in `onclick="…"`, am besten als Baustein (`{{> blaettern}}`), damit es nur einmal in der Datei steht.
 - Im `onclick` nur `'` als Anführungszeichen verwenden, nie `"`.
+- **Seit 3.70.3: Erlaubt ist nur der Code der eingebauten Layouts** (Bausteine `blaettern`, `menue-auf`, `menue-zu` unverändert kopieren). Nur die Farbwerte darin dürfen anders sein. Eigener Code, andere Ereignisse und zusammengesetzte Attribut-Namen werden abgelehnt, auch in Bedingungen.
 
 Bewährtes Muster:
 1. `this.closest('[data-lm-layout]')` sucht das äußerste Element.

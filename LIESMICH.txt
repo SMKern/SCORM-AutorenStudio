@@ -1,4 +1,4 @@
-﻿SCORM-AutorenStudio 3.70.2
+﻿SCORM-AutorenStudio 3.70.3
 ====================================================================
 
 Kurse und Übungen für Moodle erstellen – ohne Programmieren, ohne
