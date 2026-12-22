@@ -4,6 +4,10 @@ Alle Versionen mit ihren Neuerungen, die neueste zuerst. Herunterladen: [Release
 
 *English: list of changes per version (in German), newest first.*
 
+## 3.70.3 – 22.12.2026
+
+**Wichtiges Sicherheits-Update**: Eine weitere Prüfung hat Lücken gefunden, die 3.70.2 noch nicht geschlossen hatte. Ein absichtlich präparierter fremder Kurs, eine fremde Übung oder ein fremdes Layout konnte Programmcode im Studio oder im Lernpaket ausführen. Diese Wege sind jetzt geschlossen. **Bitte auf diese Version umsteigen**, vor allem, wenn du Dateien von anderen übernimmst. Texte, Seiten und Fragen werden nach einer Erlaubnisliste geprüft: beim Öffnen, beim Speichern und noch einmal am fertigen Lernpaket. Was sich dadurch ändert: Die **Vorschau** läuft abgeschottet und merkt sich deshalb keinen Lernfortschritt mehr. **Eigene Layouts** dürfen nur noch den Blätter-Code der mitgelieferten Layouts enthalten. Eine **andere Player-Vorlage** musst du bestätigen. „Aus Datei laden“ packt nur noch Dateien aus, die zu einem Kurs gehören. Deine Kurse und die Lernstände in Moodle bleiben unverändert. Schon erstellte Lernpakete ändern sich nicht von selbst: Stammt ein Kurs aus fremder Quelle, erstelle sein Lernpaket neu.
+
 ## 3.70.2 – 21.12.2026
 
 **Sicherheitsprüfung Dezember 2026**: Das ganze Studio wurde erneut mit gezielten Angriffen geprüft (präparierte Kurse, Fragen, Layouts, Moodle-XML, ZIP-Dateien, Bearbeitungsschlüssel). Gefundene Lücken sind geschlossen: Texte werden so lange gesäubert, bis sich nichts mehr ändert (Schutz vor verschachtelten Tricks mit SVG und MathML). Bilder und Stilangaben, die über Umwege (Windows-Netzwerkpfade, umgedrehte Schrägstriche, CSS-Escapes, image-set oder @import) doch etwas aus dem Internet laden wollten, werden jetzt ebenfalls gesperrt. Die Layout-Prüfung erkennt auch verschleierte Schreibweisen (z. B. java&amp;#115;cript:). Für normale Kurse ändert sich nichts.

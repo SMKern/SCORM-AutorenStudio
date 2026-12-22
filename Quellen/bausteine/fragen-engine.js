@@ -443,7 +443,7 @@
             alleRichtig = false;
             if (loesungDa) {
               for (var t = -1; t < zielEls.length; t++) if (H('b' + c.feI + '>' + t) === hashes[c.feI]) {
-                c.appendChild(el('span', 'fe-l', '→ ' + (t < 0 ? '–' : (bildQ ? (t + 1) : ziele[t].textContent))));
+                c.appendChild(el('span', 'fe-l', '→ ' + (t < 0 ? '–' : (bildQ ? (t + 1) : ziele[t].innerHTML))));
                 break;
               }
             }
@@ -479,7 +479,7 @@
         felder.forEach(function (x, i) {
           var ok = (gaps[i] || []).indexOf(H('l' + i + '=' + norm(x.value, gross))) >= 0;
           x.classList.remove('ok', 'nok'); if (zeigen) x.classList.add(ok ? 'ok' : 'nok');
-          if (!ok) { alleRichtig = false; if (loes && loes[i] != null) { var s = el('span', 'fe-loes', '→ ' + loes[i]); x.parentNode.insertBefore(s, x.nextSibling); } }
+          if (!ok) { alleRichtig = false; if (loes && loes[i] != null) { var s = el('span', 'fe-loes', '→ ' + String(loes[i]).replace(/&/g, '&amp;').replace(/</g, '&lt;')); x.parentNode.insertBefore(s, x.nextSibling); } }
         });
         ergebnis(alleRichtig);
         if (ctrl.gesperrt) felder.forEach(function (x) { x.readOnly = true; });
@@ -1146,7 +1146,7 @@
       // Eigene Stilangaben der Bilder (height:auto aus dem Studio) weg, sonst greift das Einpassen nicht (3.68.0)
       unten.removeAttribute('style'); var vorKopie = vor.cloneNode(); vorKopie.removeAttribute('style');
       oben.appendChild(vorKopie); regler.type = 'range'; regler.min = 0; regler.max = 100; regler.value = 50; regler.setAttribute('aria-label', 'Vorher/Nachher verschieben');
-      var mv = el('span', 'ia-marke', tv ? tv.textContent : 'Vorher'), mn = el('span', 'ia-marke', tn ? tn.textContent : 'Nachher'); mv.style.left = '8px'; mn.style.right = '8px';
+      var mv = el('span', 'ia-marke', tv ? tv.innerHTML : 'Vorher'), mn = el('span', 'ia-marke', tn ? tn.innerHTML : 'Nachher'); mv.style.left = '8px'; mn.style.right = '8px';
       [unten, oben, linie, mv, mn, regler].forEach(function (x) { box.appendChild(x); });
       function setzen() { var p = regler.value + '%'; oben.style.clipPath = 'inset(0 ' + (100 - regler.value) + '% 0 0)'; linie.style.left = p; }
       regler.addEventListener('input', setzen); setzen();
@@ -1195,7 +1195,7 @@
         }
         alle(t, '[data-ia-wahl] > li').forEach(function (li) {
           var txt = li.querySelector('[data-ia-wahltext]');
-          wahlBox.appendChild(knopf(txt ? txt.innerHTML : li.textContent, 'ia-sz-opt', function () {
+          wahlBox.appendChild(knopf(txt ? txt.innerHTML : li.textContent.replace(/&/g, '&amp;').replace(/</g, '&lt;'), 'ia-sz-opt', function () {
             var w = WERT.hasOwnProperty(li.getAttribute('data-wert')) ? li.getAttribute('data-wert') : 'neutral', r = li.querySelector('[data-ia-rueck]'), ziel = nachId[li.getAttribute('data-ziel')];
             bilanz[w]++;
             if (r || WERT[w]) {

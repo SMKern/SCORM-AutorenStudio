@@ -21,7 +21,7 @@ Ein Lernpaket speichert in Moodle nur den Lernstand: angesehene Seiten, gelöste
 
 Personenbezogen ist dabei nur der Name, den Moodle übergibt. Er erscheint auf der Teilnahmebestätigung am Bildschirm. Das Lernpaket selbst sendet keine Daten an andere Stellen.
 
-Ohne Moodle (Vorschau im Studio) wird der Lernstand nur im Browser dieses Rechners gemerkt.
+Die Vorschau im Studio läuft abgeschottet und merkt sich keinen Lernstand.
 
 ---
 
@@ -29,16 +29,17 @@ Ohne Moodle (Vorschau im Studio) wird der Lernstand nur im Browser dieses Rechne
 
 | Gefahr | Schutz |
 |---|---|
-| Schadcode in fremden Dateien (Importe aus Moodle-XML oder GIFT, fremde Lernpakete, fremde Kursordner, PowerPoint, PDF) | Fremde Inhalte werden nur als Daten gelesen und entschärft: Skripte, Formulare, eingebettete Programme und gefährliche Adressen werden entfernt. Makro-Präsentationen (.pptm) werden abgelehnt. |
-| Schadcode in Layout-Dateien | Jedes Layout wird beim Laden geprüft. Erlaubt ist nur das Blättern; Zugriffe auf Netzwerk, Speicher oder andere Fenster werden abgelehnt. |
-| Schadcode, der über ein Lernpaket nach Moodle gelangt | Programmcode in Texten wird beim Speichern und beim Erstellen des Lernpakets entfernt. Titel und Texte werden so geschrieben, dass sie den vorgesehenen Bereich nicht verlassen können. |
+| Schadcode in fremden Dateien (Importe aus Moodle-XML oder GIFT, fremde Lernpakete, fremde Kursordner, PowerPoint, PDF) | Fremde Inhalte werden nur als Daten gelesen und entschärft: Es bleibt nur, was auf einer Erlaubnisliste steht. Zahlen und Kennungen aus Kursdateien werden geprüft. Makro-Präsentationen (.pptm) werden abgelehnt. |
+| Schadcode in Layout-Dateien | Jedes Layout wird beim Laden geprüft. Erlaubt ist nur der Blätter-Code der mitgelieferten Layouts. Jeder andere Programmcode wird abgelehnt. |
+| Schadcode, der über ein Lernpaket nach Moodle gelangt | Programmcode in Texten wird beim Speichern und beim Erstellen des Lernpakets entfernt. Zum Schluss wird das fertige Lernpaket kontrolliert: Enthält es ein fremdes Skript, bricht das Erstellen ab. |
+| Andere Player-Vorlage | Eine Player-Vorlage ist ein Programm und lässt sich nicht automatisch prüfen. Das Studio zeigt ihre Prüfsumme (SHA-256) und verwendet sie nur, wenn du zustimmst. |
 | Lösungen der Fragen geraten ins Lernpaket | Ins Lernpaket kommen nur Dateien aus dem Ordner `medien/`. Die Datei mit den Lösungen (`fragen.json`), Sicherungen und der Papierkorb bleiben draußen. Im Paket stehen Lösungen nur als Prüfsumme oder verschleiert. Ausnahme, nur wenn du es willst: der **🔑 Bearbeitungsschlüssel**. Er enthält die bearbeitbare Fassung, ist aber mit deinem Passwort verschlüsselt (AES-GCM 256 Bit, Schlüssel per PBKDF2-SHA-256 mit 600 000 Runden). Ohne Passwort ist er nicht lesbar; ein verlorenes Passwort kann niemand wiederherstellen. |
 | Inhalte von fremden Servern (Nachverfolgung) | Bilder, Videos, Ton und eingebettete Seiten von Internet-Adressen werden gesperrt. Links zum Anklicken bleiben erlaubt. Die Prüfung (🩺) zeigt gesperrte Stellen an. |
 | Verschleierte Angriffe | Schadcode und fremde Adressen werden auch erkannt, wenn sie getarnt sind: verschlüsselte Schreibweisen (z. B. `java&#115;cript:`), umgedrehte Schrägstriche (`\\rechner\bild.png`), CSS-Escapes, `image-set` oder `@import`. Texte werden so lange gesäubert, bis sich nichts mehr ändert. So bleiben sie auch nach erneutem Einlesen harmlos. |
 | Gefährliche Link-Adressen | Links – auch auf Bildern und in der Freien Folie – nehmen nur Web-Adressen, E-Mail und Telefon an, nie `javascript:` oder Ähnliches. Web-Links öffnen in einem neuen Fenster, ohne Zugriff auf das Lernpaket und ohne die Moodle-Adresse weiterzugeben (`noopener noreferrer`). |
 | Videos verkleinern | Geschieht vollständig im Browser auf deinem Computer – kein Upload, kein Zusatzprogramm. Das Original bleibt im Papierkorb des Kursordners. |
 | Gefährliche Dateitypen | Hochladen lassen sich nur Bilder (JPG, PNG, GIF, WebP), Videos, Ton und übliche Dokumente (PDF, Office, Text). HTML, SVG, Skripte, Programme und ZIP werden abgelehnt. |
-| Übergroße ZIP-Dateien | Beim Einlesen werden höchstens 64 MB entpackt. |
+| Übergroße ZIP-Dateien | Textdateien dürfen entpackt höchstens 256 MB groß sein, alles zusammen höchstens 20 GB. Auffällig stark gepackte Dateien werden abgelehnt. |
 
 ---
 
@@ -68,4 +69,4 @@ Ohne Moodle (Vorschau im Studio) wird der Lernstand nur im Browser dieses Rechne
 
 Dieses Programm wurde von Sven-Michael Kern mit Unterstützung künstlicher Intelligenz (Claude, Anthropic) entwickelt. Die beschriebenen Schutzmaßnahmen sind im Quelltext nachlesbar und wurden mit automatischen Tests geprüft. Eine unabhängige Sicherheitsprüfung durch Dritte hat nicht stattgefunden.
 
-**Letzte Prüfung: 21.12.2026 (Version 3.70.2).** Das ganze Studio wurde mit gezielten Angriffen automatisch getestet: präparierte Kurse, Fragen, Layouts, Moodle-XML, ZIP-Dateien und Bearbeitungsschlüssel. Dabei lief das Studio in Chrome mit aktiver Sicherheitsregel, und das Lernpaket wurde wie in Moodle über eine Webadresse geöffnet. Drei Lücken wurden gefunden und in 3.70.2 geschlossen: verschachtelte Tricks mit SVG/MathML, getarnte Abrufe von fremden Rechnern und verschleierte Schreibweisen in Layouts. Danach: kein ausgeführter Schadcode, keine Abrufe von fremden Rechnern.
+**Letzte Prüfung: 22.12.2026 (Version 3.70.3).** Eine erneute Prüfung mit gezielten Angriffen hat gezeigt, dass 3.70.2 noch Lücken hatte: Absichtlich präparierte Kurse, Übungen und Layouts konnten Programmcode ausführen. 3.70.3 schließt diese Wege. Im Test mit 53 präparierten Kurs- und Übungsdateien, fremden Lernpaketen, Importen und Layouts wurde danach kein Schadcode mehr ausgeführt. Getestet wurde in Chromium mit aktiver Sicherheitsregel. Nicht getestet wurden Microsoft Edge, ein echtes Moodle und präparierte PowerPoint-, Excel- und PDF-Dateien.
